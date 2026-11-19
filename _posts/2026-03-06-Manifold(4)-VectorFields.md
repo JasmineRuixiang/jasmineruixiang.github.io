@@ -279,7 +279,7 @@ $$
 \theta_s(\theta_t(x)) = \frac{\frac{x}{1-tx}}{1 - \frac{sx}{1 - tx}} = \frac{x}{1 - tx - sx} = \theta_{s+t}(x).
 $$
 
-**The pendulum.** For $$X = y\,\partial_x - \sin x\,\partial_y$$ (angle $$x$$, angular velocity $$y$$), there's no closed form. The figure shows what the flow does to a whole disk of initial conditions:
+**The pendulum.** For $$X = y\,\partial_x - \sin x\,\partial_y$$ (angle $$x$$, angular velocity $$y$$), there's no closed form. The figure below shows what the flow does to a whole disk of initial conditions:
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0 text-center">
@@ -287,7 +287,7 @@ $$
     </div>
 </div>
 <div class="caption">
-    A disk $$D$$ of pendulum states carried by the flow $$\theta_t$$. Each $$\theta_t(D)$$ is the image of the disk under a diffeomorphism: it bends and shears, but never tears or overlaps itself. The area stays at $$0.385$$ throughout, which §4.3 explains.
+    A disk $$D$$ of pendulum states carried by the flow $$\theta_t$$. Each $$\theta_t(D)$$ is the image of the disk under a diffeomorphism: it bends and shears, but never tears or overlaps itself. The area stays at roughly $$0.385$$ throughout, which §4.3 explains.
 </div>
 
 Two things are visible here. Each $$\theta_t$$ is a diffeomorphism, so the blob deforms smoothly and stays in one piece. Points near the center swing around faster than points near the outer edge (small oscillations have a shorter period than large ones), so the disk gets sheared into a crescent. The constant area is not a coincidence. We'll see in §4 that it follows from $$\operatorname{div} X = 0$$.
