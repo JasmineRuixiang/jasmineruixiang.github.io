@@ -600,7 +600,7 @@ The thread running through the post is that a vector field is a single object se
 
 ## References
 
-- J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed. Ch. 3 (tangent bundle), Ch. 8 (vector fields, derivations, $$F$$-related fields, Lie brackets), Ch. 9 (integral curves, flows, the fundamental theorem on flows, completeness, canonical form near a regular point, Lie derivatives, commuting vector fields).
+- J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed. Ch. 3 (tangent bundle), Ch. 8 (vector fields, derivations, $$F$$-related fields, Lie brackets), Ch.9 (integral curves, flows, the fundamental theorem on flows, completeness, canonical form near a regular point, Lie derivatives, commuting vector fields).
 - L. W. Tu, *An Introduction to Manifolds*, 2nd ed. Vector fields, integral curves and the Lie bracket, with many computational exercises.
 - J. W. Milnor, *Topology from the Differentiable Viewpoint*. The Poincaré–Hopf theorem and the index of a vector field.
 - S. H. Strogatz, *Nonlinear Dynamics and Chaos*. Phase portraits, linearization and the fragility of centers.
