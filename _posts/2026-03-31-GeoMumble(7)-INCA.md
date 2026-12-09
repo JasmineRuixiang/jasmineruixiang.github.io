@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'The Dance of Space: Geom/Topo/Dynam Mumble(7): Independent Nonlinear Component Analysis (in progress)' 
+title: 'The Dance of Space: Geom/Topo/Dynam Mumble(7): Independent Nonlinear Component Analysis' 
 date: 2026-03-31 11:53:49
 description: Summary and Reflection on INCA 
 series: The Dance of Space
@@ -18,7 +18,7 @@ toc:
   sidebar: left
 ---
 
-Today we will talk about a nonlinear dimensionality reduction method, which is a *Geometric and Information-Theoretic Generalization of PCA*. I recently read this paper xxx and really appreciate the authors' way of thought. 
+Today we will talk about a nonlinear dimensionality reduction method, which is a *Geometric and Information-Theoretic Generalization of PCA*. I recently read the paper that proposes it and really appreciate the authors' way of thought. 
 
 
 ## 0] Big Picture
@@ -71,7 +71,7 @@ Something nice of using the Brenier map is the following key properties:
   \int |y - T(y)|^2 f(y) dy
   $$
 
-In some sense, this is the *most natural* way to transform our data into a Gaussian.
+In some sense, this is the *most natural* way to transform our data into a Gaussian. (Brenier's theorem and the change-of-variables formula are covered in [The Flow of Time (2)]({% post_url 2026-03-07-TemMumble(2) %}).)
 
 ---
 
@@ -90,7 +90,7 @@ Here comes the key idea:
 
 > Instead of *finding* independent components, we **construct a representation where independence holds automatically**. 
 
-Then potentially using the inverse map, which position us starting from these independent Gaussian variables, we are theoretically guaranteed that we ensure independence. I will cover this in the discussion sections. 
+Then, using the inverse map to go back from these independent Gaussian variables to the data, independence is guaranteed by construction rather than searched for. I will come back to this in the discussion sections. 
 
 ---
 
@@ -121,7 +121,7 @@ $$
 
 which is a **curve in data space**.
 
-Does this remind you the coordinate charts in topological/smooth manifolds? 
+Does this remind you of the coordinate charts in [topological/smooth manifolds]({% post_url 2025-08-29-Manifold(1)-definition %})? 
 
 Consequently, we could have the following interpretation:
 
@@ -144,9 +144,7 @@ So:
 
 ### 1.4] What Breaks the Symmetry?
 
-An immediately following question is that then the data structure might clearly not be isotropic, so how are we sure we could handle that situation? Well, 
-
-it is the Jacobian
+An immediate follow-up question: the data are clearly not isotropic, so what distinguishes one latent direction from another? Well, it is the Jacobian
 
 $$
 J(y) = \frac{\partial T(y)}{\partial y}
@@ -168,9 +166,7 @@ $$
 \text{maximize } \mathrm{Var}(u^\top y)
 $$
 
-But here in INCA:
-
-The authors claim that variance is not meaningful under nonlinear transformations.
+But here in INCA, the authors argue that variance is not meaningful under nonlinear transformations.
 
 Instead, they chose to use **entropy**:
 
@@ -204,7 +200,7 @@ $$
 \max_{u_1,\dots,u_k} \sum_{j=1}^k H_{u_j}
 $$
 
-which means that the optimal directions are the **top eigenvectors of $\bar J$**.
+which means that the optimal directions are the **top eigenvectors of $$\bar J$$**.
 
 Interested readers please feel free to refer to the original paper for more materials on this entropy decomposition. I shall not reproduce here an already detailed proof. 
 
@@ -270,7 +266,7 @@ They show:
 
   > average **log-volume expansion along direction $$u$$**
 
-Conseuqently, INCA finds directions where the data undergoes the **largest geometric deformation**
+Consequently, INCA finds directions where the data undergoes the **largest geometric deformation**
 
 ---
 
@@ -316,7 +312,7 @@ As you might know, computing $$T$$ is expensive in high dimensions. Consequently
 
 ### 2.6] Why This Matters (Especially for Neural Data)
 
-We've been constantly saying that PCA captures covariance structure. To be more precise, this only covers the second-order statistcs. 
+We've been constantly saying that PCA captures covariance structure (for example in [this post]({% post_url 2026-02-07-HighDim(2)-covariance %})). To be more precise, this only covers the second-order statistics. 
 
 Here, INCA captures **full statistical dependence**. In other words,
 
@@ -333,14 +329,14 @@ Here, INCA captures **full statistical dependence**. In other words,
 
 ## 3] Potential Connections
 
-* 1) **Riemannian geometry**: $$T^{-1}$$ induces a pullback metric
+* 1) **Riemannian geometry**: $$T^{-1}$$ induces a pullback metric (see the [metric post]({% post_url 2026-02-24-Manifold(X)-metric %}))
 * 2) **Information geometry**: entropy decomposition
 * 3) **Optimal transport**: provides canonical nonlinear coordinates
-* 4) **Latent variable models**: gives identifiable nonlinear factors
+* 4) **Latent variable models**: gives identifiable nonlinear factors (compare the frameworks in [The Flow of Time (7)]({% post_url 2026-03-10-TemMumble(7) %}))
 
 We might want to go further to explain: 
 
-1. How to understanding the **Brenier map as a geometric object**
+1. How to understand the **Brenier map as a geometric object**
 2. Interpreting $$\bar J$$ as a **curvature / strain tensor**
-3. How to potentially connect/apply this to **neural manifolds and latent dynamics**
+3. How to potentially connect/apply this to **neural manifolds and latent dynamics** (some of my thoughts on that are in [this post]({% post_url 2026-06-28-Research(3)-neural-representation %}))
 

@@ -247,8 +247,8 @@ Assume for our LDS: $$\dot{x}(t) = Ax(t), \; x(t) \in \mathbb{R}^2$$, where
 $$
 A = 
 \begin{bmatrix}
-0 & \omega \\
--\omega & 0
+0 & -\omega \\
+\omega & 0
 \end{bmatrix}
 $$
 
@@ -270,7 +270,61 @@ $$
 
 Consequently, it's obvious that $$e^{At}$$ is a rotation matrix, applied on $$x(0)$$ with pure rotation with angular speed $$\omega$$. Notice that in the above I also utilize the fact that the general solution for LDS entails matrix exponential. I'm currently also writing another blog on exponential maps not only on its application in linear differential equations, but also in differential geometry/Lie group. It turns out to be much more fundamental than how contrived it might appear at first glane. A fantastic object. 
 
-Now let me also show the solution for a general LDS with pure imaginary eigenvalues [TODO]. 
+Now let me also show the solution for a general LDS with pure imaginary eigenvalues. The $$2 \times 2$$ example above is special in two ways: the matrix is already skew-symmetric, and the plane of rotation is a coordinate plane. What happens for a general real $$A \in \mathbb{R}^{n \times n}$$ whose eigenvalues all lie on the imaginary axis? I find it useful to build the answer in three steps, because each step shows one thing the skew-symmetric constraint of jPCA quietly assumes.
+
+__Step 1: one conjugate pair gives one invariant plane.__ Since $$A$$ is real, its nonreal eigenvalues come in conjugate pairs $$\pm i\omega$$ ($$\omega > 0$$), with conjugate eigenvectors $$v$$ and $$\bar v$$. Write $$v = a + ib$$ with $$a, b \in \mathbb{R}^n$$. Taking real and imaginary parts of $$A(a + ib) = i\omega(a + ib)$$ gives
+
+$$
+Aa = -\omega b, \qquad Ab = \omega a.
+$$
+
+So the real plane $$\mathrm{span}\{a, b\}$$ is invariant under $$A$$. ($$a$$ and $$b$$ are linearly independent: if they were dependent over $$\mathbb{R}$$, then $$v$$ would be a complex multiple of a real vector, and a real matrix cannot send a real vector to a nonreal multiple of itself.) Inside this plane, write $$x(t) = c_1(t)\,a + c_2(t)\,b$$. Then $$\dot x = c_1 Aa + c_2 Ab = \omega c_2\, a - \omega c_1\, b$$, so
+
+$$
+\dot c_1 = \omega c_2, \qquad \dot c_2 = -\omega c_1,
+$$
+
+which is our $$2 \times 2$$ rotation again (clockwise in the $$(a, b)$$ coordinates). Its solution $$c_1 = \alpha\cos\omega t + \beta\sin\omega t$$, $$c_2 = -\alpha\sin\omega t + \beta\cos\omega t$$ gives
+
+$$
+x(t) = \cos(\omega t)\,(\alpha a + \beta b) + \sin(\omega t)\,(\beta a - \alpha b),
+$$
+
+or more compactly $$x(t) = \mathrm{Re}\big(\gamma\, e^{i\omega t} v\big)$$ with $$\gamma = \alpha - i\beta$$ (expand to check). The trajectory is periodic with period $$2\pi/\omega$$, so $$\omega$$ is still the angular frequency. But in the original coordinates it is an __ellipse__, not a circle: it is a circle only when $$a \perp b$$ and $$\|a\| = \|b\|$$.
+
+This also answers the question for readers above (skip this paragraph if you'd like to try it first). If $$V_1 = a + ib$$, then $$V_2 = \bar V_1 = a - ib$$, so $$V_1 + V_2 = 2a$$ and $$j(V_1 - V_2) = j \cdot 2ib = -2b$$. The jPCA recipe simply extracts the real invariant plane $$\mathrm{span}\{a, b\}$$, up to scaling. For a skew-symmetric $$M$$ the plane comes out "round" automatically. Since $$v^\top M v$$ is a scalar, it equals its own transpose $$v^\top M^\top v = -v^\top M v$$, so $$v^\top M v = 0$$. On the other hand $$v^\top M v = i\omega\, v^\top v$$. Hence $$v^\top v = (\|a\|^2 - \|b\|^2) + 2i\,a^\top b = 0$$ (no complex conjugate here), which says exactly $$\|a\| = \|b\|$$ and $$a \perp b$$. So after normalization, $$jPC_1$$ and $$jPC_2$$ are orthonormal, and the projected trajectory is a circle.
+
+__Step 2: the diagonalizable case is a rotation seen through a linear distortion.__ Suppose $$A$$ is diagonalizable over $$\mathbb{C}$$, with eigenvalues $$\pm i\omega_1, \dots, \pm i\omega_m$$ and possibly some zeros. Collect the real pairs $$(a_k, b_k)$$ from Step 1 and a basis of $$\ker A$$ into the columns of a real invertible matrix $$P$$. The relations $$Aa_k = -\omega_k b_k$$, $$Ab_k = \omega_k a_k$$ say that
+
+$$
+P^{-1}AP = B = \mathrm{diag}\big(\omega_1 J,\ \dots,\ \omega_m J,\ 0, \dots, 0\big), \qquad J = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix},
+$$
+
+and therefore
+
+$$
+e^{At} = P\, \mathrm{diag}\big(R(\omega_1 t),\ \dots,\ R(\omega_m t),\ I\big)\, P^{-1}, \qquad R(\theta) = e^{\theta J} = \begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix},
+$$
+
+using $$J^2 = -I$$, so that $$e^{\theta J} = \cos\theta\, I + \sin\theta\, J$$. In words: the solution is a superposition of $$m$$ elliptical oscillations, one in each invariant plane, each at its own frequency $$\omega_k$$, plus a constant component in $$\ker A$$. If the frequencies are incommensurate, the trajectory never closes and winds densely around a torus (quasi-periodic motion).
+
+Notice that $$B$$ is skew-symmetric. So __a diagonalizable real matrix with purely imaginary eigenvalues is similar to a skew-symmetric matrix__, $$A = PBP^{-1}$$. In the coordinates $$y = P^{-1}x$$ the dynamics $$\dot y = By$$ is a pure rotation and $$\|y\|$$ is conserved. Back in the original coordinates this means the quadratic form
+
+$$
+x^\top Q\, x, \qquad Q = P^{-\top}P^{-1},
+$$
+
+is conserved, so every trajectory lives on an ellipsoid of the positive definite matrix $$Q$$. The skew-symmetric constraint in jPCA corresponds to the special case where $$P$$ can be chosen orthogonal, $$Q = I$$: the ellipsoids are spheres, the invariant planes are mutually orthogonal, and the orbits are circles. A general $$A$$ with imaginary spectrum describes the same kind of rotation, only seen through the linear distortion $$P$$. I think this is a useful way to read the skew-symmetric fit: it bets that the PCA coordinates are already "round" with respect to the rotation.
+
+__Step 3: without diagonalizability, imaginary eigenvalues are not enough.__ If $$A$$ has a repeated imaginary eigenvalue with a nontrivial Jordan block, the solution picks up polynomial factors in $$t$$. The simplest case is the eigenvalue $$0$$ (purely imaginary in a degenerate sense) with $$A = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$$: then $$e^{At} = \begin{bmatrix} 1 & t \\ 0 & 1 \end{bmatrix}$$, a shear that grows linearly. A genuinely oscillating example lives in $$\mathbb{R}^4$$: with $$A = \begin{bmatrix} \omega J & I \\ 0 & \omega J \end{bmatrix}$$, write $$A = D + N$$ with $$D = \mathrm{diag}(\omega J, \omega J)$$ and $$N = \begin{bmatrix} 0 & I \\ 0 & 0 \end{bmatrix}$$. These commute and $$N^2 = 0$$, so
+
+$$
+e^{At} = e^{Dt}(I + Nt) = \begin{bmatrix} R(\omega t) & t\,R(\omega t) \\ 0 & R(\omega t) \end{bmatrix}.
+$$
+
+The eigenvalues are $$\pm i\omega$$ (each twice), yet the first two coordinates rotate with an amplitude growing like $$t$$: a spiral that is not driven by any real part. Skew-symmetric matrices can never do this, since they are always diagonalizable (they are normal, see the last section), so jPCA rules this case out by construction.
+
+Two remarks connect this to other posts. First, everything above is the matrix exponential at work, which is the subject of my [post on the exponential map]({% post_url 2025-08-29-GeoMumble(1)-exponential-map %}). Second, pure rotation is fragile. A center (purely imaginary eigenvalues) is not hyperbolic, so the Hartman–Grobman theorem does not apply: adding an arbitrarily small real part to the eigenvalues turns the ellipses into spirals, and in a nonlinear system the linearization alone cannot decide what happens near such an equilibrium (see §1.4 of [Manifold (4)]({% post_url 2026-03-06-Manifold(4)-VectorFields %}), which also describes jPCA as fitting the best rotational vector field). I take this as one more reason to read the jPCA rotations as a description of roughly one cycle of transient dynamics, rather than as evidence of a sustained oscillator, which is the point of the next section.
 
 
 

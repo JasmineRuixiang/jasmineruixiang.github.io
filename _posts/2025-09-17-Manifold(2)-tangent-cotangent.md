@@ -33,7 +33,25 @@ $$,
 
 representing the surface of an $$(n+1)$$-dimensional ball). Pick $$p = (1, 0)$$. If I ask you what the tangent vector is starting at $$p$$ and tangnet to $$S^1$$? Your answer is probably a vector pointing upward or downward with its tail at $$p$$. Indeed, 
 
-[TODO: complete the $$S^1$$ picture and add a second concrete example.]
+the tangent vectors at $$p$$ are exactly the vertical arrows $$(0, c)$$, $$c \in \mathbb{R}$$, drawn with their tails at $$p$$. Why vertical? There are two ways to convince ourselves, and both will come back later in the post.
+
+*Walk along the circle.* The curve $$\gamma(t) = (\cos t, \sin t)$$ stays on $$S^1$$ and passes through $$p$$ at $$t = 0$$. Its velocity there is $$\gamma'(0) = (-\sin 0, \cos 0) = (0, 1)$$. If we walk twice as fast, $$\gamma(t) = (\cos 2t, \sin 2t)$$, the velocity is $$(0, 2)$$. If we walk the other way, $$\gamma(t) = (\cos t, -\sin t)$$, it is $$(0, -1)$$. Every curve that lives on the circle and passes through $$p$$ has a velocity of the form $$(0, c)$$, and every $$c$$ occurs.
+
+*Differentiate the constraint.* A curve $$(x(t), y(t))$$ on the circle satisfies $$x(t)^2 + y(t)^2 = 1$$ for all $$t$$. Differentiating gives $$2x\dot x + 2y\dot y = 0$$, and at $$p = (1, 0)$$ this says $$\dot x = 0$$. At a general point the same equation says the velocity is perpendicular to the position vector, which is the high school fact "the tangent to a circle is perpendicular to the radius".
+
+Either way, $$T_pS^1$$ is a line: a one-dimensional vector space whose origin sits at $$p$$. (The geometric "tangent line" $$x = 1$$ drawn in the plane is the translate of this vector space to the point $$p$$. I'll keep these apart: the vector space is the thing we care about, the drawn line is a picture of it.)
+
+The second example is one dimension up. Take the unit sphere $$S^2 \subset \mathbb{R}^3$$ and the north pole $$N = (0, 0, 1)$$. The great circle leaving $$N$$ in the direction of angle $$\alpha$$ is
+
+$$
+\gamma_\alpha(t) = (\sin t\cos\alpha,\ \sin t\sin\alpha,\ \cos t), \qquad \gamma_\alpha'(0) = (\cos\alpha,\ \sin\alpha,\ 0).
+$$
+
+Rescaling the speed and varying $$\alpha$$, we get every horizontal vector $$(a, b, 0)$$. Differentiating the constraint $$x^2 + y^2 + z^2 = 1$$ gives $$x\dot x + y\dot y + z\dot z = 0$$, which at $$N$$ forces $$\dot z = 0$$, so nothing else can occur. Hence $$T_NS^2 = \{(a, b, 0)\}$$ is a plane, and at a general point $$p$$ of the sphere, $$T_pS^2 = \{v \in \mathbb{R}^3 : v \cdot p = 0\}$$.
+
+Notice one more thing these tangent vectors can do: they can differentiate functions. On the circle, take $$f(x, y) = y$$ (the height). The arrow $$(0, 1)$$ at $$p$$ gives the directional derivative $$\nabla f(p) \cdot (0, 1) = 1$$: walking up the circle, the height increases at unit rate. For $$f(x, y) = x$$ we get $$0$$, because near $$p$$ the circle is momentarily vertical and $$x$$ is at its maximum.
+
+Both examples lean on the surrounding space: the arrows stick out of the circle into $$\mathbb{R}^2$$, out of the sphere into $$\mathbb{R}^3$$. A general manifold has no surrounding space to stick out into. What survives is the two ingredients we just used without noticing, *velocities of curves* and *derivatives of functions*, and these become the two main definitions of §2.1 and §2.2. Most of this post is about why the second one, which looks the more abstract of the two, is the right one to build on.
 
 ---
 
@@ -61,7 +79,7 @@ $$
 (f + g)(p) := f(p) + g(p) \quad \text{for every } p \in M.
 $$
 
-The right-hand side is just addition of real numbers, which we already know how to do. The result is a new function $$f + g : M \to \mathbb{R}$$. We also need to check this new function is *still smooth* — which it is, because the sum of smooth functions is smooth (a standard fact from calculus, transported to manifolds via charts).
+The right-hand side is just addition of real numbers, which we already know how to do. The result is a new function $$f + g : M \to \mathbb{R}$$. We also need to check this new function is *still smooth*, which it is, because the sum of smooth functions is smooth (a standard fact from calculus, transported to manifolds via charts).
 
 **Scalar multiplication.** Given $$c \in \mathbb{R}$$ and $$f \in C^\infty(M)$$, define $$cf$$ pointwise:
 
@@ -73,7 +91,7 @@ Again, the result is smooth.
 
 **The axioms.** All the vector space axioms (commutativity of addition, associativity, distributivity, existence of a zero, etc.) follow immediately from the corresponding properties of $$\mathbb{R}$$, because everything is defined pointwise. The zero vector is the constant function $$0$$; the additive inverse of $$f$$ is the function $$-f$$.
 
-So $$C^\infty(M)$$ is a vector space. It's just an **infinite-dimensional** one — there's no finite basis, because there are "too many" smooth functions on a manifold to span by a finite list.
+So $$C^\infty(M)$$ is a vector space. It's just an **infinite-dimensional** one: there's no finite basis, because there are "too many" smooth functions on a manifold to span by a finite list.
 
 This is the general pattern: any set of functions from some domain into a vector space, closed under pointwise addition and scalar multiplication, is itself a vector space.
 
@@ -94,7 +112,7 @@ $$
 A few quick facts worth knowing:
 
 - If $$V$$ is **finite-dimensional**, then $$\dim V^* = \dim V$$. In fact, given a basis $$\{e_1, \dots, e_n\}$$ of $$V$$, you get a dual basis $$\{\varepsilon^1, \dots, \varepsilon^n\}$$ of $$V^*$$ defined by $$\varepsilon^i(e_j) = \delta^i_j$$.
-- If $$V$$ is **infinite-dimensional**, then $$V^*$$ is "even bigger" — its dimension is typically strictly larger than $$V$$'s. For something like $$C^\infty(M)$$, the dual space is genuinely enormous: it contains evaluation functionals at every point, integration against every measure, all derivatives at every point in every direction, distributions, and much more.
+- If $$V$$ is **infinite-dimensional**, then $$V^*$$ is "even bigger": its dimension is typically strictly larger than $$V$$'s. For something like $$C^\infty(M)$$, the dual space is genuinely enormous: it contains evaluation functionals at every point, integration against every measure, all derivatives at every point in every direction, distributions, and much more.
 
 Applying this with $$V = C^\infty(M)$$: by definition,
 
@@ -110,11 +128,11 @@ An element $$\varphi \in (C^\infty(M))^*$$ is a function that:
 
 Examples:
 
-- $$\mathrm{ev}_p(f) = f(p)$$ — linear (because $$(af + bg)(p) = af(p) + bg(p)$$). ✓
-- $$\int_M f \, d\mu$$ — linear (linearity of integration). ✓
-- The derivation $$D_v|_p f = \frac{d}{dt}\big|_{0} f(p + tv)$$ — linear (differentiation is linear). ✓
-- $$f \mapsto f(p)^2$$ — **not** linear. ✗
-- $$f \mapsto \int f^2 \, d\mu$$ — **not** linear. ✗
+- $$\mathrm{ev}_p(f) = f(p)$$: linear (because $$(af + bg)(p) = af(p) + bg(p)$$). ✓
+- $$\int_M f \, d\mu$$: linear (linearity of integration). ✓
+- The derivation $$D_v|_p f = \frac{d}{dt}\big|_{0} f(p + tv)$$: linear (differentiation is linear). ✓
+- $$f \mapsto f(p)^2$$: **not** linear. ✗
+- $$f \mapsto \int f^2 \, d\mu$$: **not** linear. ✗
 
 The linear ones live in $$(C^\infty(M))^*$$. The nonlinear ones don't.
 
@@ -122,19 +140,19 @@ Looking ahead: the tangent space $$T_pM$$ will turn out to be a **strict, very s
 
 #### 1.2.1] Why the word "functional"?
 
-This is a terminology question, and it's a fair one to ask, because the word "functional" sounds redundant — aren't all maps functions?
+This is a terminology question, and it's a fair one to ask, because the word "functional" sounds redundant: aren't all maps functions?
 
 The convention is this:
 
 - **Function**: any map between any two sets. Generic word.
 - **Functional**: a function whose **codomain is the scalar field** ($$\mathbb{R}$$ or $$\mathbb{C}$$), and typically whose **domain is itself a space of functions** (or more generally, an abstract/infinite-dimensional vector space).
 
-So a "linear functional" is a linear map *to the scalars*. The term comes from classical analysis, where people studied operations like "given a function $$f$$, return $$\int f \, dx$$" — operations on functions that produce numbers. To distinguish these from functions-of-numbers, mathematicians started calling them **functionals**.
+So a "linear functional" is a linear map *to the scalars*. The term comes from classical analysis, where people studied operations like "given a function $$f$$, return $$\int f \, dx$$": operations on functions that produce numbers. To distinguish these from functions-of-numbers, mathematicians started calling them **functionals**.
 
 A few sharpening points:
 
-- The term is most often used when the domain $$V$$ is infinite-dimensional (a space of functions, sequences, distributions, etc.), but the definition works for finite-dimensional $$V$$ too. People will still call a linear map $$\mathbb{R}^3 \to \mathbb{R}$$ a "linear functional," even though "function" would be technically fine — the word "functional" emphasizes that the codomain is $$\mathbb{R}$$.
-- "Functional" is **not** synonymous with "function." It's a specialized word for a specific kind of function. A map $$\mathbb{R}^3 \to \mathbb{R}^3$$ is not a functional (codomain isn't $$\mathbb{R}$$). A map $$C^\infty(M) \to C^\infty(M)$$ (like the operator $$f \mapsto f''$$ on $$\mathbb{R}$$) is not a functional either — it's an **operator**.
+- The term is most often used when the domain $$V$$ is infinite-dimensional (a space of functions, sequences, distributions, etc.), but the definition works for finite-dimensional $$V$$ too. People will still call a linear map $$\mathbb{R}^3 \to \mathbb{R}$$ a "linear functional," even though "function" would be technically fine; the word "functional" emphasizes that the codomain is $$\mathbb{R}$$.
+- "Functional" is **not** synonymous with "function." It's a specialized word for a specific kind of function. A map $$\mathbb{R}^3 \to \mathbb{R}^3$$ is not a functional (codomain isn't $$\mathbb{R}$$). A map $$C^\infty(M) \to C^\infty(M)$$ (like the operator $$f \mapsto f''$$ on $$\mathbb{R}$$) is not a functional either; it's an **operator**.
 
 So the full hierarchy is:
 
@@ -156,7 +174,7 @@ No, not in the standard sense. The definition $$V^* = \{\text{linear maps } V \t
 
 Without these operations on $$V$$, the word "linear" has no meaning, so neither does $$V^*$$.
 
-There are generalizations in other contexts — for instance, for a group $$G$$ you can define its **dual** as the set of homomorphisms $$G \to \mathbb{C}^\times$$ (the Pontryagin dual), and for a module over a ring $$R$$ you can define an $$R$$-linear dual. But these are different structures, and the word "dual" gets reinterpreted each time. The common thread: you always need *some* algebraic structure on $$V$$ to define a corresponding notion of "structure-preserving map to scalars."
+There are generalizations in other contexts. For instance, for a group $$G$$ you can define its **dual** as the set of homomorphisms $$G \to \mathbb{C}^\times$$ (the Pontryagin dual), and for a module over a ring $$R$$ you can define an $$R$$-linear dual. But these are different structures, and the word "dual" gets reinterpreted each time. The common thread: you always need *some* algebraic structure on $$V$$ to define a corresponding notion of "structure-preserving map to scalars."
 
 So the short answer is: $$V$$ being a vector space is exactly what makes $$V^*$$ a meaningful object.
 
@@ -171,15 +189,15 @@ So:
 - A linear map $$\ell^2(\mathbb{N}) \to \mathbb{R}$$ like $$(x_n) \mapsto \sum x_n/2^n$$: linear functional. ✓
 - The derivation $$v \in T_pM$$ acting on $$C^\infty(M)$$: linear functional. ✓
 
-Historically the word was reserved for cases where $$V$$ was a space of functions (which is why it's "functional" rather than "function" — to distinguish "functions whose inputs are functions" from "functions whose inputs are numbers"). But the term has been generalized: now "functional" just signals "linear map to the scalar field," irrespective of what $$V$$ looks like.
+Historically the word was reserved for cases where $$V$$ was a space of functions (which is why it's "functional" rather than "function": to distinguish "functions whose inputs are functions" from "functions whose inputs are numbers"). But the term has been generalized: now "functional" just signals "linear map to the scalar field," irrespective of what $$V$$ looks like.
 
-Why did the terminology spread? Because conceptually, the *role* a linear functional plays — extracting a scalar from a vector in a linear way — is the same whether $$V$$ is $$\mathbb{R}^3$$ or $$C^\infty(M)$$. The unified terminology reflects that unified role.
+Why did the terminology spread? Because conceptually, the *role* a linear functional plays (extracting a scalar from a vector in a linear way) is the same whether $$V$$ is $$\mathbb{R}^3$$ or $$C^\infty(M)$$. The unified terminology reflects that unified role.
 
 ### 1.3] What is a subspace?
 
 A **subspace** of a vector space $$V$$ is a subset $$W \subseteq V$$ that is *itself a vector space* under the operations inherited from $$V$$.
 
-The minimal checklist — usually called the "subspace test" — is:
+The minimal checklist, usually called the "subspace test", is:
 
 **$$W$$ is a subspace of $$V$$ if and only if:**
 
@@ -193,7 +211,7 @@ These three conditions together are equivalent to a single combined condition:
 
 #### Why the checklist is so short
 
-You might worry: "Doesn't $$W$$ also need to satisfy associativity, commutativity, distributivity, the existence of additive inverses, etc.?" — all those vector space axioms.
+You might worry: "Doesn't $$W$$ also need to satisfy associativity, commutativity, distributivity, the existence of additive inverses, etc.?" (all those vector space axioms).
 
 The beautiful thing is **no, those come for free**. Here's why:
 
@@ -207,11 +225,11 @@ So the only things you actually need to check are that $$W$$ is non-empty and th
 
 #### Examples
 
-- $$\{(x, y, 0) : x, y \in \mathbb{R}\} \subset \mathbb{R}^3$$ — a subspace (the $$xy$$-plane).
-- $$\{(x, y, z) \in \mathbb{R}^3 : x + y + z = 0\}$$ — a subspace (a plane through the origin).
-- $$\{(x, y, z) \in \mathbb{R}^3 : x + y + z = 1\}$$ — **not** a subspace (doesn't contain $$0$$; also not closed under addition: $$(1,0,0) + (0,1,0) = (1,1,0)$$ has coordinate sum $$2$$, not $$1$$).
-- $$\{(x, y) \in \mathbb{R}^2 : x^2 + y^2 \leq 1\}$$ — **not** a subspace (the closed unit disk; not closed under scalar multiplication, since $$2 \cdot (1, 0) = (2, 0)$$ has norm $$2 > 1$$).
-- $$T_pM \subset (C^\infty(M))^*$$ — a subspace. This is the punchline of the next section.
+- $$\{(x, y, 0) : x, y \in \mathbb{R}\} \subset \mathbb{R}^3$$: a subspace (the $$xy$$-plane).
+- $$\{(x, y, z) \in \mathbb{R}^3 : x + y + z = 0\}$$: a subspace (a plane through the origin).
+- $$\{(x, y, z) \in \mathbb{R}^3 : x + y + z = 1\}$$: **not** a subspace (doesn't contain $$0$$; also not closed under addition: $$(1,0,0) + (0,1,0) = (1,1,0)$$ has coordinate sum $$2$$, not $$1$$).
+- $$\{(x, y) \in \mathbb{R}^2 : x^2 + y^2 \leq 1\}$$: **not** a subspace (the closed unit disk; not closed under scalar multiplication, since $$2 \cdot (1, 0) = (2, 0)$$ has norm $$2 > 1$$).
+- $$T_pM \subset (C^\infty(M))^*$$: a subspace. This is the punchline of the next section.
 
 ---
 
@@ -247,7 +265,7 @@ $$
 D(fg) = f(p)D(g) + g(p)D(f), \; \forall f, g \in C^{\infty}(M)
 $$
 
-where $$C^{\infty}_{p}$$ is the equivalence class of $$(f, U)$$, where $$f \in C^{\infty}$$ and $$U$$ is a neighbourhood of $$p$$. Two functions $$(f, U)$$ and $$(g, V)$$ are equivalent iff $$\exist \; W \subset U \cap V$$ a neighbourhood of $$p$$ such that $$f(x) = g(x),  \forall x \in W$$, where $$g \in C^{\infty}$$ and $$V$$ is a neighbourhood of $$p$$. 
+where $$C^{\infty}_{p}$$ is the equivalence class of $$(f, U)$$, where $$f \in C^{\infty}$$ and $$U$$ is a neighbourhood of $$p$$. Two functions $$(f, U)$$ and $$(g, V)$$ are equivalent iff $$\exists \; W \subset U \cap V$$ a neighbourhood of $$p$$ such that $$f(x) = g(x),  \forall x \in W$$, where $$g \in C^{\infty}$$ and $$V$$ is a neighbourhood of $$p$$. 
 
 Intuitively, $$D$$ is like a directional derivative operator acting on smooth functions near $$p$$. Consequently, 
 
@@ -259,7 +277,47 @@ and a tangent vector $$v \in T_p{M}$$ is a derivation $$D$$. In fact, Tu (Theore
 
 ### 2.3] Tangent vectors as equivalences on function germs
 
-[TODO: write up the germ-theoretic definition. Note that the equivalence-class-of-$$(f,U)$$ construction already used in §2.2 *is* the germ construction, so this section is really about making that explicit and showing the derivation definition on germs agrees with the one on global functions.]
+Looking closely at §2.2, we can see that the third definition was already sneaking in. The equivalence classes of pairs $$(f, U)$$ used there have a name: they are **germs** of functions at $$p$$. Let me make this explicit, and then check that nothing changes whether a derivation eats germs or global functions.
+
+> **Definition.** A **germ** of a smooth function at $$p$$ is an equivalence class of pairs $$(f, U)$$, where $$U$$ is an open neighbourhood of $$p$$ and $$f \in C^\infty(U)$$, with $$(f, U) \sim (g, V)$$ if $$f = g$$ on some open $$W \ni p$$ inside $$U \cap V$$. The set of germs at $$p$$ is written $$C^\infty_p(M)$$, and the germ of $$f$$ is written $$[f]$$.
+
+A germ remembers what a function does arbitrarily close to $$p$$ and forgets everything else. Two functions that agree on a tiny disk around $$p$$ have the same germ, however wildly they differ far away. Germs can be added and multiplied: $$[f] + [g] = [f + g]$$ and $$[f][g] = [fg]$$, where the right-hand sides are computed on $$U \cap V$$. These operations don't depend on the representatives, because if we change $$f$$ outside a neighbourhood of $$p$$, the sum and product only change outside that neighbourhood too. So $$C^\infty_p(M)$$ is a vector space (in fact an algebra), and evaluation at $$p$$, $$[f] \mapsto f(p)$$, is well defined.
+
+> **Definition (germ version).** A derivation at $$p$$ is a linear map $$D: C^\infty_p(M) \to \mathbb{R}$$ with $$D([f][g]) = f(p)\,D[g] + g(p)\,D[f]$$.
+
+Why bother? There are two practical reasons. First, a derivative at $$p$$ should only depend on what happens near $$p$$, and with germs this locality is built into the definition instead of being a theorem. Second, many of the functions we want to differentiate are only defined near $$p$$. The coordinate functions $$x^i$$ of a chart live on $$U$$, not on all of $$M$$, so strictly speaking "$$v(x^i)$$" makes no sense for a derivation of $$C^\infty(M)$$. For a derivation of germs it is perfectly fine.
+
+Now the agreement. Write $$\mathrm{Der}_p(C^\infty(M))$$ for derivations of global functions at $$p$$ (the version in Lee) and $$\mathrm{Der}(C^\infty_p(M))$$ for derivations of germs (the version in Tu). The whole comparison rests on one lemma.
+
+> **Lemma (derivations are local).** Let $$v$$ be a derivation of $$C^\infty(M)$$ at $$p$$. If $$f, g \in C^\infty(M)$$ agree on a neighbourhood $$W$$ of $$p$$, then $$v(f) = v(g)$$.
+
+*Proof.* First, $$v$$ kills constants: $$v(1) = v(1 \cdot 1) = 1\cdot v(1) + 1 \cdot v(1) = 2v(1)$$, so $$v(1) = 0$$, and by linearity $$v(c) = 0$$ for every constant $$c$$. Now put $$h = f - g$$, which vanishes on $$W$$. Choose a smooth bump function $$\psi$$ with $$\psi(p) = 1$$ and support inside $$W$$ (bump functions exist on any smooth manifold, Lee Ch. 2). Then $$\psi h \equiv 0$$ on all of $$M$$: where $$\psi \neq 0$$ we are inside $$W$$, where $$h = 0$$. Hence
+
+$$
+0 = v(\psi h) = \psi(p)\,v(h) + h(p)\,v(\psi) = 1 \cdot v(h) + 0 \cdot v(\psi) = v(h),
+$$
+
+so $$v(f) = v(g)$$. $$\square$$
+
+With the lemma in hand, here are the two maps.
+
+*Germs to global functions.* Given $$D \in \mathrm{Der}(C^\infty_p(M))$$, define $$v(f) = D[f]$$ for $$f \in C^\infty(M)$$. Linearity and Leibniz are inherited directly, since $$[fg] = [f][g]$$.
+
+*Global functions to germs.* Given $$v \in \mathrm{Der}_p(C^\infty(M))$$ and a germ $$[f]$$ with representative $$(f, U)$$, pick a bump function $$\psi$$ supported in $$U$$ and equal to $$1$$ on a neighbourhood of $$p$$. Then $$\psi f$$, extended by zero, is a global smooth function with the same germ as $$f$$. Define $$D[f] = v(\psi f)$$. A different choice of bump or representative produces a global function that agrees with $$\psi f$$ near $$p$$, so by the lemma the value doesn't change. For Leibniz, $$(\psi f)(\psi g)$$ also agrees with $$fg$$ near $$p$$, so
+
+$$
+D([f][g]) = v\big((\psi f)(\psi g)\big) = f(p)\,v(\psi g) + g(p)\,v(\psi f) = f(p)\,D[g] + g(p)\,D[f].
+$$
+
+The two maps are inverse to each other (going around either way, we evaluate the same derivation on functions with the same germ), and both are linear. So
+
+$$
+\mathrm{Der}_p\big(C^\infty(M)\big) \;\cong\; \mathrm{Der}\big(C^\infty_p(M)\big),
+$$
+
+and we can use whichever is convenient. In practice I use the global version when proving algebraic facts (as in §3) and silently switch to germs whenever I want to apply a tangent vector to a coordinate function (Lee, Prop. 3.8; Tu, §2 and §8).
+
+This bothered me at first: if the two versions agree, why do some books insist on germs? The reason is hidden in the bump function. Bump functions are a smooth phenomenon. A real-analytic or holomorphic function that vanishes on an open set vanishes everywhere (on a connected domain), so there are no analytic bumps, and the lemma above has no proof in those settings. Worse, on a compact complex manifold the only global holomorphic functions are the constants, and every derivation of constants is zero. Global functions would see no tangent vectors at all. Germs don't have this problem, which is why they are the definition that carries over to complex and algebraic geometry.
 
 ---
 
@@ -307,11 +365,11 @@ So the space of derivations $$T_pM$$ is a strict, very small subspace of the ful
 
 **What's wrong (or at least misleading):** The Leibniz rule is *very much* tied to the vector space structure of $$T_pM$$, in a specific way. The point is this:
 
-The Leibniz rule is a **linear condition** on linear functionals — meaning, if $$v$$ and $$w$$ both satisfy it, then so does $$av + bw$$ for any $$a, b \in \mathbb{R}$$.
+The Leibniz rule is a **linear condition** on linear functionals, meaning if $$v$$ and $$w$$ both satisfy it, then so does $$av + bw$$ for any $$a, b \in \mathbb{R}$$.
 
-This is **why** $$T_pM$$ is a vector space at all. The set of derivations is closed under linear combinations precisely because the Leibniz rule is preserved under them. If the Leibniz rule were not linear in this way — say, if it were instead some quadratic condition like $$v(f)^2 = \text{something}$$ — then the "set of things satisfying it" would not be a subspace, and $$T_pM$$ wouldn't inherit vector space structure from the dual.
+This is **why** $$T_pM$$ is a vector space at all. The set of derivations is closed under linear combinations precisely because the Leibniz rule is preserved under them. If the Leibniz rule were not linear in this way (say, if it were instead some quadratic condition like $$v(f)^2 = \text{something}$$), then the "set of things satisfying it" would not be a subspace, and $$T_pM$$ wouldn't inherit vector space structure from the dual.
 
-So the cleanest statement is: **the Leibniz rule is what carves $$T_pM$$ out as a subspace of $$(C^\infty(M))^*$$**, and it does so precisely because the rule itself is linear in the derivation. The vector space structure on $$T_pM$$ is not separate from the Leibniz rule — it's compatible with it, and that compatibility is what allows the structure to exist at all.
+So the cleanest statement is: **the Leibniz rule is what carves $$T_pM$$ out as a subspace of $$(C^\infty(M))^*$$**, and it does so precisely because the rule itself is linear in the derivation. The vector space structure on $$T_pM$$ is not separate from the Leibniz rule; it's compatible with it, and that compatibility is what allows the structure to exist at all.
 
 **Summary of the three claims:**
 
@@ -333,7 +391,7 @@ $$
 (av + bw)(fg) \stackrel{?}{=} f(p)(av+bw)(g) + g(p)(av+bw)(f).
 $$
 
-**Step 1 — Unpack the left-hand side using the definition of $$av + bw$$.**
+**Step 1: Unpack the left-hand side using the definition of $$av + bw$$.**
 
 By definition, the linear combination $$av + bw$$ acts on any function $$h$$ by
 
@@ -347,7 +405,7 @@ $$
 (av + bw)(fg) = a\,v(fg) + b\,w(fg).
 $$
 
-**Step 2 — Use the Leibniz rule on $$v$$ and $$w$$ separately.**
+**Step 2: Use the Leibniz rule on $$v$$ and $$w$$ separately.**
 
 We know $$v(fg) = f(p)v(g) + g(p)v(f)$$ and $$w(fg) = f(p)w(g) + g(p)w(f)$$. Plug those in:
 
@@ -355,13 +413,13 @@ $$
 a\,v(fg) + b\,w(fg) = a\bigl[f(p)v(g) + g(p)v(f)\bigr] + b\bigl[f(p)w(g) + g(p)w(f)\bigr].
 $$
 
-**Step 3 — Distribute $$a$$ and $$b$$.**
+**Step 3: Distribute $$a$$ and $$b$$.**
 
 $$
 = a f(p)v(g) + a g(p)v(f) + b f(p)w(g) + b g(p)w(f).
 $$
 
-**Step 4 — Group the terms by their common factors $$f(p)$$ and $$g(p)$$.**
+**Step 4: Group the terms by their common factors $$f(p)$$ and $$g(p)$$.**
 
 The first and third terms both have $$f(p)$$; the second and fourth both have $$g(p)$$:
 
@@ -369,7 +427,7 @@ $$
 = f(p)\bigl[a\,v(g) + b\,w(g)\bigr] + g(p)\bigl[a\,v(f) + b\,w(f)\bigr].
 $$
 
-**Step 5 — Recognize the brackets.**
+**Step 5: Recognize the brackets.**
 
 By the definition of $$av + bw$$ again (applied to $$g$$ and $$f$$ respectively):
 
@@ -395,9 +453,9 @@ $$
 
 Both sides are linear expressions in $$v$$ (with $$f, g, p$$ held fixed). So if $$v$$ and $$w$$ each make both sides equal, then any linear combination $$av + bw$$ also makes both sides equal. This is the structural reason $$T_pM$$ is a subspace.
 
-Contrast: if the Leibniz rule were something nonlinear in $$v$$, like $$v(fg) = v(f) \cdot v(g)$$, the linearity argument would collapse — you'd compute $$(av+bw)(f)\cdot(av+bw)(g)$$ and get cross terms that aren't tidy, and the set of "things satisfying that rule" wouldn't be closed under addition. So it's no accident that Leibniz takes the form it does.
+Contrast: if the Leibniz rule were something nonlinear in $$v$$, like $$v(fg) = v(f) \cdot v(g)$$, the linearity argument would collapse: you'd compute $$(av+bw)(f)\cdot(av+bw)(g)$$ and get cross terms that aren't tidy, and the set of "things satisfying that rule" wouldn't be closed under addition. So it's no accident that Leibniz takes the form it does.
 
-### 3.5] "Linear condition preserved under linear combinations" — unpacked
+### 3.5] "Linear condition preserved under linear combinations": unpacked
 
 This is a phrase mathematicians use a lot, and it's worth unpacking carefully because it captures the structural idea behind subspaces.
 
@@ -405,31 +463,31 @@ This is a phrase mathematicians use a lot, and it's worth unpacking carefully be
 
 A **condition** is any property an element might or might not satisfy. Examples:
 
-- "$$v \in \mathbb{R}^3$$ has first coordinate zero" — a condition on vectors in $$\mathbb{R}^3$$.
-- "$$f \in C^\infty(\mathbb{R})$$ satisfies $$f(0) = 0$$" — a condition on smooth functions.
-- "$$v \in (C^\infty(M))^*$$ satisfies Leibniz at $$p$$" — a condition on linear functionals.
+- "$$v \in \mathbb{R}^3$$ has first coordinate zero": a condition on vectors in $$\mathbb{R}^3$$.
+- "$$f \in C^\infty(\mathbb{R})$$ satisfies $$f(0) = 0$$": a condition on smooth functions.
+- "$$v \in (C^\infty(M))^*$$ satisfies Leibniz at $$p$$": a condition on linear functionals.
 
 Some elements satisfy the condition; others don't. The set of all elements satisfying the condition is a subset of the ambient space.
 
 #### "Linear" condition
 
-A condition is **linear** if it can be expressed as an equation where both sides are linear in the element under consideration. Equivalently — and this is the operational definition — if $$v$$ and $$w$$ both satisfy the condition, then so does any linear combination $$av + bw$$.
+A condition is **linear** if it can be expressed as an equation where both sides are linear in the element under consideration. Equivalently (and this is the operational definition), if $$v$$ and $$w$$ both satisfy the condition, then so does any linear combination $$av + bw$$.
 
 Examples of linear conditions:
 
-- "$$v \in \mathbb{R}^3$$ has first coordinate zero" — linear. (If $$v_1 = 0$$ and $$w_1 = 0$$, then $$(av + bw)_1 = av_1 + bw_1 = 0$$.)
-- "$$f$$ satisfies $$f(0) = 0$$" — linear. (If $$f(0) = 0$$ and $$g(0) = 0$$, then $$(af + bg)(0) = 0$$.)
-- "$$v$$ satisfies Leibniz at $$p$$" — linear. (This is what we verified in §3.4.)
+- "$$v \in \mathbb{R}^3$$ has first coordinate zero": linear. (If $$v_1 = 0$$ and $$w_1 = 0$$, then $$(av + bw)_1 = av_1 + bw_1 = 0$$.)
+- "$$f$$ satisfies $$f(0) = 0$$": linear. (If $$f(0) = 0$$ and $$g(0) = 0$$, then $$(af + bg)(0) = 0$$.)
+- "$$v$$ satisfies Leibniz at $$p$$": linear. (This is what we verified in §3.4.)
 
 Examples of **nonlinear** conditions:
 
-- "$$v \in \mathbb{R}^3$$ has unit length, $$|v| = 1$$" — nonlinear. (If $$|v| = 1$$ and $$|w| = 1$$, generally $$|av + bw| \neq 1$$.)
-- "$$f$$ satisfies $$f(0) = 1$$" — affine, not linear. (If $$f(0) = 1$$ and $$g(0) = 1$$, then $$(f + g)(0) = 2$$.)
-- "$$v$$ satisfies $$v(fg) = v(f)\cdot v(g)$$" — nonlinear in $$v$$ (the right side is quadratic).
+- "$$v \in \mathbb{R}^3$$ has unit length, $$|v| = 1$$": nonlinear. (If $$|v| = 1$$ and $$|w| = 1$$, generally $$|av + bw| \neq 1$$.)
+- "$$f$$ satisfies $$f(0) = 1$$": affine, not linear. (If $$f(0) = 1$$ and $$g(0) = 1$$, then $$(f + g)(0) = 2$$.)
+- "$$v$$ satisfies $$v(fg) = v(f)\cdot v(g)$$": nonlinear in $$v$$ (the right side is quadratic).
 
 #### Why "preserved under linear combinations" is the key phrase
 
-In a vector space, the **only** operations you have are addition and scalar multiplication — i.e., taking linear combinations. So if a condition is preserved when you take linear combinations, then the set of elements satisfying it is **closed under** the vector space operations. That's exactly the definition of a subspace.
+In a vector space, the **only** operations you have are addition and scalar multiplication, i.e., taking linear combinations. So if a condition is preserved when you take linear combinations, then the set of elements satisfying it is **closed under** the vector space operations. That's exactly the definition of a subspace.
 
 So the slogan "linear condition $$\Rightarrow$$ subspace" works like this:
 
@@ -448,13 +506,13 @@ The Leibniz rule $$v(fg) = f(p)v(g) + g(p)v(f)$$ is a linear condition on $$v$$ 
 3. That subspace is, by definition, $$T_pM$$.
 4. $$T_pM$$ automatically inherits the vector space structure of $$(C^\infty(M))^*$$.
 
-This is the whole reason $$T_pM$$ is a vector space at all. The Leibniz rule isn't just *compatible* with vector space structure — it's the *mechanism* by which $$T_pM$$ acquires that structure. If you replaced Leibniz with a nonlinear condition, the set you'd carve out wouldn't be a subspace, and tangent vectors couldn't be added or scaled in a meaningful way.
+This is the whole reason $$T_pM$$ is a vector space at all. The Leibniz rule isn't just *compatible* with vector space structure; it's the *mechanism* by which $$T_pM$$ acquires that structure. If you replaced Leibniz with a nonlinear condition, the set you'd carve out wouldn't be a subspace, and tangent vectors couldn't be added or scaled in a meaningful way.
 
 ### 3.6] Three vector spaces and their operations
 
 It is worth being completely explicit that $$C^\infty(M)$$, $$(C^\infty(M))^*$$, and $$T_pM$$ are all vector spaces, and about what the operations are in each case.
 
-**$$C^\infty(M)$$ — vector space of smooth functions**
+**$$C^\infty(M)$$: vector space of smooth functions**
 
 - **Elements:** smooth functions $$f : M \to \mathbb{R}$$.
 - **Addition:** pointwise. $$(f + g)(p) := f(p) + g(p)$$.
@@ -462,7 +520,7 @@ It is worth being completely explicit that $$C^\infty(M)$$, $$(C^\infty(M))^*$$,
 - **Zero vector:** the constant function $$0$$.
 - **Dimension:** infinite.
 
-**$$(C^\infty(M))^*$$ — dual space**
+**$$(C^\infty(M))^*$$: dual space**
 
 - **Elements:** linear functionals $$\varphi : C^\infty(M) \to \mathbb{R}$$.
 - **Addition:** pointwise on functionals. $$(\varphi + \psi)(f) := \varphi(f) + \psi(f)$$. Note "pointwise" here means "for every input $$f$$," not "for every point $$p \in M$$."
@@ -470,7 +528,7 @@ It is worth being completely explicit that $$C^\infty(M)$$, $$(C^\infty(M))^*$$,
 - **Zero vector:** the functional that sends every $$f$$ to $$0$$.
 - **Dimension:** infinite, and in fact "bigger" than $$C^\infty(M)$$ itself.
 
-**$$T_pM$$ — tangent space at $$p$$**
+**$$T_pM$$: tangent space at $$p$$**
 
 - **Elements:** derivations $$v : C^\infty(M) \to \mathbb{R}$$ at $$p$$ (linear functionals satisfying Leibniz at $$p$$).
 - **Addition:** inherited from $$(C^\infty(M))^*$$. $$(v + w)(f) := v(f) + w(f)$$.
@@ -478,9 +536,9 @@ It is worth being completely explicit that $$C^\infty(M)$$, $$(C^\infty(M))^*$$,
 - **Zero vector:** the derivation that sends every $$f$$ to $$0$$ (which trivially satisfies Leibniz).
 - **Dimension:** $$n$$, where $$n = \dim M$$.
 
-The key point: **the operations on $$T_pM$$ are the same as the operations on $$(C^\infty(M))^*$$**, because $$T_pM$$ is a subspace of $$(C^\infty(M))^*$$. $$T_pM$$ doesn't get its own separate vector space structure invented from scratch — it inherits one. And the only thing that needs checking is that this inherited structure stays inside $$T_pM$$, i.e., that the Leibniz rule is closed under linear combinations.
+The key point: **the operations on $$T_pM$$ are the same as the operations on $$(C^\infty(M))^*$$**, because $$T_pM$$ is a subspace of $$(C^\infty(M))^*$$. $$T_pM$$ doesn't get its own separate vector space structure invented from scratch; it inherits one. And the only thing that needs checking is that this inherited structure stays inside $$T_pM$$, i.e., that the Leibniz rule is closed under linear combinations.
 
-This is the same pattern as: $$\mathbb{R}^2$$ is a vector space, and the $$x$$-axis (the subspace $$\{(x, 0) : x \in \mathbb{R}\}$$) is also a vector space, using the *same* addition and scalar multiplication as $$\mathbb{R}^2$$ — restricted to the $$x$$-axis. The subspace doesn't invent new operations; it just notes that the ambient ones preserve the subspace.
+This is the same pattern as: $$\mathbb{R}^2$$ is a vector space, and the $$x$$-axis (the subspace $$\{(x, 0) : x \in \mathbb{R}\}$$) is also a vector space, using the *same* addition and scalar multiplication as $$\mathbb{R}^2$$, restricted to the $$x$$-axis. The subspace doesn't invent new operations; it just notes that the ambient ones preserve the subspace.
 
 ### 3.7] What if we replaced Leibniz with a nonlinear condition?
 
@@ -490,7 +548,7 @@ $$
 v(fg) = v(f) \cdot v(g).
 $$
 
-This looks superficially similar to Leibniz but is fundamentally different — the right side is **quadratic in $$v$$**, not linear.
+This looks superficially similar to Leibniz but is fundamentally different: the right side is **quadratic in $$v$$**, not linear.
 
 Now define $$S = \{$$linear functionals $$v : C^\infty(M) \to \mathbb{R}$$ such that $$v(fg) = v(f)v(g)$$ for all $$f, g\}$$. Let's see what fails.
 
@@ -524,7 +582,7 @@ For these to be equal we'd need the cross terms $$v(f)w(g) + w(f)v(g)$$ to vanis
 
 #### What's the solution set actually like?
 
-$$S$$ still contains the zero functional and (it turns out) the evaluation functionals $$\mathrm{ev}_p(f) = f(p)$$, since $$f(p)g(p) = f(p)\cdot g(p)$$ is automatic. But it has no linear combinations of these — the set is a kind of "discrete" collection of functionals, not a vector space. Geometrically, $$S$$ would be more like a variety (a set cut out by polynomial equations) than a linear subspace.
+$$S$$ still contains the zero functional and (it turns out) the evaluation functionals $$\mathrm{ev}_p(f) = f(p)$$, since $$f(p)g(p) = f(p)\cdot g(p)$$ is automatic. But it has no linear combinations of these; the set is a kind of "discrete" collection of functionals, not a vector space. Geometrically, $$S$$ would be more like a variety (a set cut out by polynomial equations) than a linear subspace.
 
 This is why nonlinear conditions don't carve out subspaces: they carve out **algebraic varieties** or **manifolds** or some other curvy thing instead.
 
@@ -542,7 +600,7 @@ A condition cuts out a subspace iff that condition is linear in the element. Con
 
 So the slogan again: **linear conditions $$\Rightarrow$$ subspaces; nonlinear conditions $$\Rightarrow$$ something curvier**.
 
-And the deepest reason $$T_pM$$ gets to be a vector space is that the Leibniz rule, despite looking algebraically intricate, is in fact linear in the derivation $$v$$ — and that's exactly the structural fact that lets tangent vectors be added, scaled, and treated as elements of a finite-dimensional vector space at every point of $$M$$.
+And the deepest reason $$T_pM$$ gets to be a vector space is that the Leibniz rule, despite looking algebraically intricate, is in fact linear in the derivation $$v$$, and that's exactly the structural fact that lets tangent vectors be added, scaled, and treated as elements of a finite-dimensional vector space at every point of $$M$$.
 
 ---
 
@@ -552,13 +610,13 @@ We now understand that we need a *linear* condition to carve a subspace out of t
 
 ### 4.1] The wrong way to think about it
 
-It's tempting to read the definition of a derivation as: "We needed a linear condition to carve out a subspace, and Leibniz happened to be one that worked." That framing makes Leibniz seem arbitrary — just some clever rule someone chose.
+It's tempting to read the definition of a derivation as: "We needed a linear condition to carve out a subspace, and Leibniz happened to be one that worked." That framing makes Leibniz seem arbitrary, just some clever rule someone chose.
 
 The right framing is the opposite: **we knew what tangent vectors should be from geometry, and Leibniz is the algebraic fingerprint that identifies them.** The condition isn't chosen for convenience; it's *discovered* by asking "what algebraic property does a directional derivative satisfy?"
 
 ### 4.2] The motivating calculation
 
-Go back to the concrete case of $$\mathbb{R}^n$$, where you already know what a tangent vector is — an arrow at a point. Given a vector $$v \in \mathbb{R}^n$$ at the point $$a$$, the directional derivative of a smooth function $$f$$ in the direction $$v$$ is:
+Go back to the concrete case of $$\mathbb{R}^n$$, where you already know what a tangent vector is: an arrow at a point. Given a vector $$v \in \mathbb{R}^n$$ at the point $$a$$, the directional derivative of a smooth function $$f$$ in the direction $$v$$ is:
 
 $$
 D_v|_a f = \frac{d}{dt}\bigg|_{t=0} f(a + tv).
@@ -590,7 +648,7 @@ $$
 \frac{d}{dt}\bigg|_{t=0} f(a+tv)g(a+tv) = f(a) \cdot g'(0) + g(a) \cdot f'(0) = f(a) D_v|_a g + g(a) D_v|_a f.
 $$
 
-So **the Leibniz rule isn't imposed from outside — it's a *theorem* about directional derivatives**, inherited from the product rule of ordinary calculus.
+So **the Leibniz rule isn't imposed from outside; it's a *theorem* about directional derivatives**, inherited from the product rule of ordinary calculus.
 
 ### 4.3] The brilliant inversion
 
@@ -600,7 +658,7 @@ The crucial result (Lee Proposition 3.2 / Tu Theorem 2.2) says:
 
 > **The only linear functionals on $$C^\infty(\mathbb{R}^n)$$ satisfying the Leibniz rule at $$a$$ are the directional derivatives.**
 
-In other words, "linear + Leibniz" is enough to **characterize** directional derivatives completely. There's nothing else satisfying these two conditions — no exotic operators, no weird non-geometric functionals. Linearity plus Leibniz forces you to be a directional derivative.
+In other words, "linear + Leibniz" is enough to **characterize** directional derivatives completely. There's nothing else satisfying these two conditions: no exotic operators, no weird non-geometric functionals. Linearity plus Leibniz forces you to be a directional derivative.
 
 This is what makes the abstract definition work. We're not saying "Leibniz is one of many possible linear conditions, and we arbitrarily picked it." We're saying "Leibniz is *the* linear condition that singles out directional derivatives among all linear functionals."
 
@@ -612,11 +670,11 @@ Now the whole picture clicks into place. We want to define tangent vectors on a 
 - We **do** have the notion of linearity (because $$C^\infty(M)$$ is a vector space).
 - We **do** have the notion of pointwise multiplication of functions (since the product of two smooth functions is smooth).
 
-These three ingredients — smooth functions, linearity, and multiplication — are *exactly* what's needed to write down the Leibniz rule. So we transplant the algebraic characterization of directional derivatives to manifolds:
+These three ingredients (smooth functions, linearity, and multiplication) are *exactly* what's needed to write down the Leibniz rule. So we transplant the algebraic characterization of directional derivatives to manifolds:
 
 > A tangent vector at $$p \in M$$ is a linear functional $$v : C^\infty(M) \to \mathbb{R}$$ satisfying $$v(fg) = f(p)v(g) + g(p)v(f)$$.
 
-The Leibniz rule survives the transplant because it only involves operations that exist on any manifold. The geometric picture (arrows, lines, $$a + tv$$) doesn't survive — but we don't need it, because Leibniz is enough to determine the same objects.
+The Leibniz rule survives the transplant because it only involves operations that exist on any manifold. The geometric picture (arrows, lines, $$a + tv$$) doesn't survive, but we don't need it, because Leibniz is enough to determine the same objects.
 
 ### 4.5] What's so special about Leibniz, specifically?
 
@@ -624,11 +682,11 @@ Several deep things, all pointing in the same direction:
 
 **(a) Leibniz captures "first-order infinitesimal information."** A derivation measures the linear part of how $$f$$ changes near $$p$$. Higher-order behavior (curvature of $$f$$, second derivatives) doesn't appear, because Leibniz forces $$v$$ to "ignore" anything that vanishes to second order. Concretely: if $$f(p) = 0$$ and $$g(p) = 0$$, then $$v(fg) = f(p)v(g) + g(p)v(f) = 0$$. So products of functions vanishing at $$p$$ are killed by $$v$$. This is exactly the algebraic statement that $$v$$ sees only first-order behavior.
 
-**(b) Leibniz is what makes the chain rule work.** When you have a smooth map $$F : M \to N$$ and you want to define a "differential" $$dF_p : T_pM \to T_{F(p)}N$$, the construction $$dF_p(v)(f) := v(f \circ F)$$ only produces a derivation at $$F(p)$$ because $$v$$ is a derivation at $$p$$. The whole functorial calculus of differentials — chain rule, naturality, etc. — *depends* on Leibniz being preserved. No other condition would give you this.
+**(b) Leibniz is what makes the chain rule work.** When you have a smooth map $$F : M \to N$$ and you want to define a "differential" $$dF_p : T_pM \to T_{F(p)}N$$, the construction $$dF_p(v)(f) := v(f \circ F)$$ only produces a derivation at $$F(p)$$ because $$v$$ is a derivation at $$p$$. The whole functorial calculus of differentials (chain rule, naturality, etc.) *depends* on Leibniz being preserved. No other condition would give you this.
 
 **(c) Leibniz is "coordinate-free."** This is what makes the abstract definition work on manifolds. The rule $$v(fg) = f(p)v(g) + g(p)v(f)$$ doesn't mention coordinates, charts, bases, or any choice. It's a relation between $$v$$, $$f$$, $$g$$, and the point $$p$$, expressed purely in terms of operations that any smooth manifold has.
 
-**(d) Leibniz is the algebraic shadow of the geometric derivative.** Differential geometry has a recurring theme: every geometric operation that "differentiates" something — directional derivatives, Lie derivatives, covariant derivatives, exterior derivatives — satisfies some version of the Leibniz rule. It's the universal algebraic signature of "this is a first-order differential operator." Pick any reasonable notion of "derivative" in geometry, and the product rule will show up. So when you abstract away the geometry and keep only the algebra, Leibniz is what you're left holding.
+**(d) Leibniz is the algebraic shadow of the geometric derivative.** Differential geometry has a recurring theme: every geometric operation that "differentiates" something (directional derivatives, Lie derivatives, covariant derivatives, exterior derivatives) satisfies some version of the Leibniz rule. It's the universal algebraic signature of "this is a first-order differential operator." Pick any reasonable notion of "derivative" in geometry, and the product rule will show up. So when you abstract away the geometry and keep only the algebra, Leibniz is what you're left holding.
 
 ### 4.6] Other linear conditions, other geometric objects
 
@@ -636,7 +694,7 @@ You might now wonder: *are there other linear conditions on functionals that sin
 
 - **Second-order derivations** (satisfying a modified Leibniz rule involving products of three functions) give rise to **second-order tangent vectors**, related to jets and higher-order infinitesimal neighborhoods.
 - **Distributions** (vector subbundles of $$TM$$) are characterized by linear conditions on tangent vectors.
-- **Vector fields tangent to a submanifold $$S \subseteq M$$** are exactly the derivations $$v$$ with $$v(f) = 0$$ for every $$f$$ vanishing on $$S$$ — a linear condition. (This is Lee's Proposition 5.37; we will meet it again when we discuss submanifolds.)
+- **Vector fields tangent to a submanifold $$S \subseteq M$$** are exactly the derivations $$v$$ with $$v(f) = 0$$ for every $$f$$ vanishing on $$S$$, a linear condition. (This is Lee's Proposition 5.37; we will meet it again when we discuss submanifolds.)
 
 In each case, a linear condition cuts out a geometrically meaningful object. The Leibniz rule is just the simplest, most fundamental one: it carves out the most basic geometric object (the tangent space).
 
@@ -651,13 +709,13 @@ Leibniz isn't special because it's *a* linear condition. It's special because it
 - is preserved by the differential of every smooth map,
 - and consistently shows up as the algebraic shadow of *every* notion of "derivative" in geometry.
 
-So when modern textbooks define a tangent vector as "a linear functional satisfying Leibniz," they're not being clever or arbitrary. They're encoding the entire geometric content of "tangent vector at $$p$$" into the cleanest possible algebraic statement — one that survives the leap from $$\mathbb{R}^n$$ to abstract manifolds.
+So when modern textbooks define a tangent vector as "a linear functional satisfying Leibniz," they're not being clever or arbitrary. They're encoding the entire geometric content of "tangent vector at $$p$$" into the cleanest possible algebraic statement, one that survives the leap from $$\mathbb{R}^n$$ to abstract manifolds.
 
 ### 4.8] But why *directional derivatives* in the first place?
 
 There is one layer beneath even this. We abstracted the Leibniz rule *from* directional derivatives. But why were directional derivatives the right thing to abstract from? Is it because in $$\mathbb{R}^n$$ a vector is canonically identified with a directional derivative?
 
-Yes — and that identification is precisely the bridge we use to transplant the geometric notion of "vector" into the abstract setting. Let me trace the logic carefully.
+Yes, and that identification is precisely the bridge we use to transplant the geometric notion of "vector" into the abstract setting. Let me trace the logic carefully.
 
 #### What we're trying to do
 
@@ -682,10 +740,10 @@ Because of two facts that work in tandem:
 
 Notice what *doesn't* work:
 
-- "$$v$$ has length $$1$$" — length requires a metric, which a general manifold lacks.
-- "$$v$$ has components $$(v^1, \dots, v^n)$$" — components require a basis, which requires a chart, which is non-canonical.
-- "$$v$$ is an arrow from $$a$$ to $$a + v$$" — this requires addition of points, which fails on manifolds.
-- "$$v$$ is the velocity of a curve $$\gamma$$" — this works! And in fact it's an alternative definition (the "kinematic" definition of tangent vectors, our §2.1). It's equivalent to the derivation definition. Some textbooks use it, but the derivation definition tends to be algebraically cleaner.
+- "$$v$$ has length $$1$$": length requires a metric, which a general manifold lacks.
+- "$$v$$ has components $$(v^1, \dots, v^n)$$": components require a basis, which requires a chart, which is non-canonical.
+- "$$v$$ is an arrow from $$a$$ to $$a + v$$": this requires addition of points, which fails on manifolds.
+- "$$v$$ is the velocity of a curve $$\gamma$$": this works! And in fact it's an alternative definition (the "kinematic" definition of tangent vectors, our §2.1). It's equivalent to the derivation definition. Some textbooks use it, but the derivation definition tends to be algebraically cleaner.
 
 So directional derivatives are picked because they're the **algebraically cleanest** thing about vectors that survives the transplant to manifolds. The bijection $$v \leftrightarrow D_v|_a$$ is the canonical identification, and Leibniz is what the operator side looks like once you strip away the arrow side.
 
@@ -699,9 +757,9 @@ Think of it like this. The word "vector" in $$\mathbb{R}^n$$ refers to a single 
 - a velocity of a curve,
 - a directional-derivative operator.
 
-These are all the same thing in $$\mathbb{R}^n$$. On a manifold, most of these facets dissolve — but the **directional-derivative facet** survives because it depends only on smooth functions and pointwise multiplication, both of which exist on any manifold.
+These are all the same thing in $$\mathbb{R}^n$$. On a manifold, most of these facets dissolve, but the **directional-derivative facet** survives because it depends only on smooth functions and pointwise multiplication, both of which exist on any manifold.
 
-So we pick that facet and call it "the" definition of a tangent vector on a manifold. We're not throwing away the geometric meaning — we're keeping the one algebraic shadow that still makes sense in the abstract setting, knowing it carries the full information of the original geometric object (by the canonical bijection).
+So we pick that facet and call it "the" definition of a tangent vector on a manifold. We're not throwing away the geometric meaning; we're keeping the one algebraic shadow that still makes sense in the abstract setting, knowing it carries the full information of the original geometric object (by the canonical bijection).
 
 ---
 
@@ -711,11 +769,11 @@ Throughout the previous section I kept saying things like "a general manifold ha
 
 ### 5.1] Is the manifold embedded?
 
-In the abstract setup, **no, we do not assume the manifold is embedded in any $$\mathbb{R}^n$$**. The definition of a smooth manifold (Hausdorff, second-countable, locally Euclidean, plus a smooth atlas) makes no reference to any ambient space. The manifold is defined *intrinsically* — as its own self-contained object, glued together from chart data.
+In the abstract setup, **no, we do not assume the manifold is embedded in any $$\mathbb{R}^n$$**. The definition of a smooth manifold (Hausdorff, second-countable, locally Euclidean, plus a smooth atlas) makes no reference to any ambient space. The manifold is defined *intrinsically*, as its own self-contained object, glued together from chart data.
 
 This is the whole point of abstract manifold theory: to **liberate** manifolds from their embeddings. The same abstract sphere $$S^2$$ can be embedded in $$\mathbb{R}^3$$ in many different ways (round sphere, dented sphere, weirdly stretched sphere, etc.), but as a smooth manifold it's one object. We want our definitions to depend on the manifold itself, not on a particular embedding.
 
-A celebrated theorem (Whitney's embedding theorem) says that *every* smooth $$n$$-manifold can in fact be embedded in $$\mathbb{R}^{2n}$$. So the embedded picture is always available in principle — but using it would mean making an arbitrary choice of embedding, which would pollute our definitions with non-canonical data. The intrinsic approach is cleaner.
+A celebrated theorem (Whitney's embedding theorem) says that *every* smooth $$n$$-manifold can in fact be embedded in $$\mathbb{R}^{2n}$$. So the embedded picture is always available in principle, but using it would mean making an arbitrary choice of embedding, which would pollute our definitions with non-canonical data. The intrinsic approach is cleaner.
 
 ### 5.2] Does the manifold have "shape"?
 
@@ -725,9 +783,9 @@ A bare **topological space** has only the topological structure: a notion of whi
 
 A **topological manifold** is a topological space that is additionally locally Euclidean (every point has a neighborhood homeomorphic to an open subset of $$\mathbb{R}^n$$), Hausdorff, and second-countable. Now it has a definite *dimension* and the local "feel" of Euclidean space, but you still can't do calculus on it.
 
-A **smooth manifold** is a topological manifold equipped with a **smooth atlas** — a collection of charts whose transition maps are smooth. *This* is the extra structure needed to do calculus, define tangent spaces, and talk about smooth functions. The smooth structure gives the manifold its "differential shape" — enough rigidity to distinguish smooth deformations from rough ones.
+A **smooth manifold** is a topological manifold equipped with a **smooth atlas**: a collection of charts whose transition maps are smooth. *This* is the extra structure needed to do calculus, define tangent spaces, and talk about smooth functions. The smooth structure gives the manifold its "differential shape": enough rigidity to distinguish smooth deformations from rough ones.
 
-So the manifold isn't a totally formless thing. It has shape — just not "shape sitting in $$\mathbb{R}^n$$." It has:
+So the manifold isn't a totally formless thing. It has shape, just not "shape sitting in $$\mathbb{R}^n$$." It has:
 
 - topological shape (open sets, connectedness),
 - dimension (a definite number $$n$$ at every point),
@@ -735,7 +793,7 @@ So the manifold isn't a totally formless thing. It has shape — just not "shape
 
 What it *lacks*, at the manifold level, is:
 
-- a metric (no notion of distance — that requires a Riemannian metric on top),
+- a metric (no notion of distance; that requires a Riemannian metric on top),
 - a preferred origin (no point is special),
 - an embedding (no canonical position in any ambient space),
 - linear structure (you can't add points of $$M$$, in general).
@@ -747,14 +805,14 @@ The tangent space is exactly the gadget that gives you "infinitesimal linear str
 In $$\mathbb{R}^n$$, an "arrow at $$a$$" is the picture you'd draw: a directed segment starting at $$a$$ and ending at $$a + v$$. To draw this arrow, you need:
 
 - a place to start (the point $$a$$) ✓
-- a notion of "starting at $$a$$ and going somewhere" — i.e., a displacement $$v$$ that you can add to $$a$$ ✗
+- a notion of "starting at $$a$$ and going somewhere", i.e., a displacement $$v$$ that you can add to $$a$$ ✗
 - the ability to form $$a + v$$ as a new point ✗
 
 On a manifold, you have points (✓), but the operation "$$+$$" of adding a displacement to a point doesn't exist. On the sphere $$S^2$$, what would the "$$+ v$$" mean? You can't add (North Pole) $$+$$ (some vector) and get another point of $$S^2$$ in any canonical way. There's no canonical addition of points and tangent vectors on a manifold.
 
-So you can't literally draw an arrow on a manifold in the way you can in $$\mathbb{R}^n$$. You can draw a *picture* of a tangent vector (e.g., as an arrow visually emerging from the surface of a sphere, sticking out into $$\mathbb{R}^3$$), but that picture cheats — it uses the ambient $$\mathbb{R}^3$$ to interpret the arrow. Intrinsically, the arrow is not part of the manifold's data.
+So you can't literally draw an arrow on a manifold in the way you can in $$\mathbb{R}^n$$. You can draw a *picture* of a tangent vector (e.g., as an arrow visually emerging from the surface of a sphere, sticking out into $$\mathbb{R}^3$$), but that picture cheats: it uses the ambient $$\mathbb{R}^3$$ to interpret the arrow. Intrinsically, the arrow is not part of the manifold's data.
 
-When we say "no arrows survive," we mean: the picture of a tangent vector as a literal geometric arrow at a point — defined by adding a displacement — doesn't have an analog in the abstract setting. What survives is the algebraic operator that the arrow corresponds to.
+When we say "no arrows survive," we mean: the picture of a tangent vector as a literal geometric arrow at a point (defined by adding a displacement) doesn't have an analog in the abstract setting. What survives is the algebraic operator that the arrow corresponds to.
 
 ### 5.4] "No straight lines"
 
@@ -764,15 +822,15 @@ $$
 D_v|_a f = \frac{d}{dt}\bigg|_{t=0} f(a + tv).
 $$
 
-On a manifold, the expression "$$a + tv$$" doesn't parse — same problem as with arrows. So we cannot literally compute directional derivatives by walking along a straight line, because there are no canonical straight lines.
+On a manifold, the expression "$$a + tv$$" doesn't parse: same problem as with arrows. So we cannot literally compute directional derivatives by walking along a straight line, because there are no canonical straight lines.
 
-(There's a deeper note here that we will return to much later in this series: a Riemannian manifold has **geodesics**, which generalize straight lines using metric structure. But that requires extra data — a Riemannian metric. On a bare smooth manifold, there are no preferred curves.)
+(There's a deeper note here that we will return to much later in this series: a Riemannian manifold has **geodesics**, which generalize straight lines using metric structure. But that requires extra data: a Riemannian metric. On a bare smooth manifold, there are no preferred curves.)
 
 ### 5.5] What "doesn't survive" means
 
 When we say "arrows and straight lines don't survive the transplant to manifolds," we mean: **these are concepts native to $$\mathbb{R}^n$$ that rely on its linear structure (addition of points, scalar multiplication of displacements). A general manifold has no linear structure globally, so these concepts have no direct analog there.**
 
-Crucially, though, the *algebraic consequence* of these concepts in $$\mathbb{R}^n$$ — the Leibniz rule satisfied by directional derivatives — *does* survive. That rule only mentions:
+Crucially, though, the *algebraic consequence* of these concepts in $$\mathbb{R}^n$$ (the Leibniz rule satisfied by directional derivatives) *does* survive. That rule only mentions:
 
 - linear combinations of operators (which any vector space supports),
 - pointwise multiplication of functions (which any smooth manifold supports),
@@ -782,7 +840,7 @@ None of those depend on linear structure of $$M$$ itself. So the algebra survive
 
 ### 5.6] The slogan
 
-> On $$\mathbb{R}^n$$, tangent vectors have a geometric definition (arrows, lines, $$a + tv$$) and an algebraic definition (linear $$+$$ Leibniz functionals). These two definitions agree. On a general manifold, only the algebraic definition makes sense — but because it agreed with the geometric definition on $$\mathbb{R}^n$$, we trust that it captures the right notion in the abstract setting too.
+> On $$\mathbb{R}^n$$, tangent vectors have a geometric definition (arrows, lines, $$a + tv$$) and an algebraic definition (linear $$+$$ Leibniz functionals). These two definitions agree. On a general manifold, only the algebraic definition makes sense, but because it agreed with the geometric definition on $$\mathbb{R}^n$$, we trust that it captures the right notion in the abstract setting too.
 
 So the move to abstract manifolds is a *retreat* from geometry into algebra, but it's a principled retreat: we keep exactly the parts of the structure that have intrinsic, coordinate-free meaning.
 
@@ -830,7 +888,7 @@ Now $$\varphi : U \to \varphi(U)$$ is a map between two honest smooth manifolds,
 
 ### 7.3] Why $$\varphi$$ passes the test (Tu Proposition 6.10)
 
-Here's the punchline. To test whether $$\varphi$$ is smooth, we get to **choose which charts to use** — and the natural choice is to use $$\varphi$$ *itself* as the chart on $$U$$, and the identity as the chart on $$\varphi(U)$$.
+Here's the punchline. To test whether $$\varphi$$ is smooth, we get to **choose which charts to use**, and the natural choice is to use $$\varphi$$ *itself* as the chart on $$U$$, and the identity as the chart on $$\varphi(U)$$.
 
 **Testing smoothness of $$\varphi$$:** Use the atlas $$\{(U, \varphi)\}$$ on the domain $$U$$, and the atlas $$\{(\varphi(U), 1_{\varphi(U)})\}$$ on the codomain. The coordinate representation of $$\varphi$$ is:
 
@@ -848,20 +906,20 @@ $$
 
 again the identity, which is $$C^\infty$$. So $$\varphi^{-1}$$ is smooth. ✓
 
-Both $$\varphi$$ and $$\varphi^{-1}$$ are smooth, and $$\varphi$$ is a homeomorphism (a bijection) to begin with — so $$\varphi$$ is a diffeomorphism onto its image. That's Tu's Proposition 6.10 exactly: *the coordinate map $$\varphi : U \to \varphi(U)$$ is a diffeomorphism.*
+Both $$\varphi$$ and $$\varphi^{-1}$$ are smooth, and $$\varphi$$ is a homeomorphism (a bijection) to begin with, so $$\varphi$$ is a diffeomorphism onto its image. That's Tu's Proposition 6.10 exactly: *the coordinate map $$\varphi : U \to \varphi(U)$$ is a diffeomorphism.*
 
-### 7.4] Why this isn't circular — and the deeper point
+### 7.4] Why this isn't circular, and the deeper point
 
-You might feel a flicker of suspicion: "Wait, we tested $$\varphi$$'s smoothness using $$\varphi$$ as the chart — isn't that rigged?" It is rigged, but legitimately so, and understanding why is the real lesson.
+You might feel a flicker of suspicion: "Wait, we tested $$\varphi$$'s smoothness using $$\varphi$$ as the chart; isn't that rigged?" It is rigged, but legitimately so, and understanding why is the real lesson.
 
-The definition of "smooth map between manifolds" is set up so that the answer is **independent of which compatible charts you use** to compute the coordinate representation. That independence is *guaranteed by the smooth compatibility of the atlas* — i.e., by the transition maps being diffeomorphisms. So if $$\varphi$$ comes out smooth using one choice of charts, it comes out smooth using any other compatible chart too. The transition-map condition is doing the work behind the scenes; it's what makes "use $$\varphi$$ as its own chart" a legitimate computation rather than a cheat.
+The definition of "smooth map between manifolds" is set up so that the answer is **independent of which compatible charts you use** to compute the coordinate representation. That independence is *guaranteed by the smooth compatibility of the atlas*, i.e., by the transition maps being diffeomorphisms. So if $$\varphi$$ comes out smooth using one choice of charts, it comes out smooth using any other compatible chart too. The transition-map condition is doing the work behind the scenes; it's what makes "use $$\varphi$$ as its own chart" a legitimate computation rather than a cheat.
 
-Put differently: **the entire purpose of the smooth-compatibility (transition map) condition is precisely to make the charts themselves into diffeomorphisms.** That's not a side effect — it's the design goal. We define smooth structure by constraining transition maps because that's the minimal constraint that promotes every chart to a diffeomorphism, which in turn lets us pull the standard calculus of $$\mathbb{R}^n$$ back onto $$M$$ consistently. The charts being homeomorphisms gives you topology; the transition maps being smooth upgrades them to diffeomorphisms, which gives you calculus.
+Put differently: **the entire purpose of the smooth-compatibility (transition map) condition is precisely to make the charts themselves into diffeomorphisms.** That's not a side effect; it's the design goal. We define smooth structure by constraining transition maps because that's the minimal constraint that promotes every chart to a diffeomorphism, which in turn lets us pull the standard calculus of $$\mathbb{R}^n$$ back onto $$M$$ consistently. The charts being homeomorphisms gives you topology; the transition maps being smooth upgrades them to diffeomorphisms, which gives you calculus.
 
 So the logical flow is:
 
-1. Charts are homeomorphisms (topological manifold) — gives continuity.
-2. Transition maps are diffeomorphisms (smooth structure) — the compatibility axiom.
+1. Charts are homeomorphisms (topological manifold): gives continuity.
+2. Transition maps are diffeomorphisms (smooth structure): the compatibility axiom.
 3. *Consequence:* each chart $$\varphi$$ is now a diffeomorphism onto its image (Tu 6.10), because its coordinate representation in its own coordinates is the identity, and compatibility makes this chart-independent.
 4. *Consequence:* $$d\varphi_p : T_pU \to T_{\varphi(p)}\varphi(U)$$ is a linear isomorphism (next subsection).
 
@@ -885,7 +943,7 @@ $$
 
 So $$dF_p$$ has a two-sided inverse, namely $$dG_{F(p)}$$. A linear map with a two-sided inverse is an isomorphism. Applying this with $$F = \varphi$$ gives: **$$d\varphi_p : T_pU \to T_{\varphi(p)}\varphi(U)$$ is an isomorphism.** (This is Tu's Corollary 8.6 / Lee's Proposition 3.6(d).)
 
-**A subtlety: image, not all of $$\mathbb{R}^n$$.** $$\varphi$$ is a diffeomorphism onto $$\varphi(U)$$, which is an *open subset* of $$\mathbb{R}^n$$, generally not all of $$\mathbb{R}^n$$. That's fine — $$\varphi(U)$$ is an open submanifold of $$\mathbb{R}^n$$, and $$T_{\varphi(p)}\varphi(U) \cong T_{\varphi(p)}\mathbb{R}^n$$ by the open-submanifold identification (§8). So nothing is lost; you just need that one extra identification to land in $$T_{\varphi(p)}\mathbb{R}^n$$.
+**A subtlety: image, not all of $$\mathbb{R}^n$$.** $$\varphi$$ is a diffeomorphism onto $$\varphi(U)$$, which is an *open subset* of $$\mathbb{R}^n$$, generally not all of $$\mathbb{R}^n$$. That's fine: $$\varphi(U)$$ is an open submanifold of $$\mathbb{R}^n$$, and $$T_{\varphi(p)}\varphi(U) \cong T_{\varphi(p)}\mathbb{R}^n$$ by the open-submanifold identification (§8). So nothing is lost; you just need that one extra identification to land in $$T_{\varphi(p)}\mathbb{R}^n$$.
 
 Also worth a sanity check: an isomorphism requires equal dimensions. $$T_pM$$ has dimension $$n$$ (that's the dimension of the manifold), and $$T_{\varphi(p)}\mathbb{R}^n$$ has dimension $$n$$. The dimensions match, as they must.
 
@@ -893,11 +951,11 @@ Also worth a sanity check: an isomorphism requires equal dimensions. $$T_pM$$ ha
 
 We phrased the above in one direction ("if local diffeomorphism, then $$d\varphi_p$$ iso"). But the converse holds too, and this is the **inverse function theorem** for manifolds:
 
-> For a smooth map $$F : M \to N$$ and a point $$p$$, the differential $$dF_p$$ is an isomorphism **if and only if** $$F$$ restricts to a diffeomorphism from some neighborhood of $$p$$ onto some neighborhood of $$F(p)$$ — i.e., $$F$$ is a local diffeomorphism at $$p$$.
+> For a smooth map $$F : M \to N$$ and a point $$p$$, the differential $$dF_p$$ is an isomorphism **if and only if** $$F$$ restricts to a diffeomorphism from some neighborhood of $$p$$ onto some neighborhood of $$F(p)$$, i.e., $$F$$ is a local diffeomorphism at $$p$$.
 
 So "$$d\varphi_p$$ is an isomorphism" and "$$\varphi$$ is a local diffeomorphism at $$p$$" are *equivalent* conditions, not just one implying the other. The forward direction (local diffeo $$\Rightarrow$$ iso) is the easy chain-rule argument above. The reverse direction (iso $$\Rightarrow$$ local diffeo) is the substantive content of the inverse function theorem, and it requires real analysis (it's not just algebra).
 
-One distinction to keep straight: a chart is actually *better* than a mere local diffeomorphism. A local diffeomorphism at $$p$$ only promises good behavior on *some* neighborhood; a chart $$\varphi$$ is a genuine diffeomorphism on *all* of its domain $$U$$ onto $$\varphi(U)$$. Either property is more than enough to force $$d\varphi_p$$ to be an isomorphism — but it's worth knowing a chart gives you the stronger global statement on $$U$$, not just a local one.
+One distinction to keep straight: a chart is actually *better* than a mere local diffeomorphism. A local diffeomorphism at $$p$$ only promises good behavior on *some* neighborhood; a chart $$\varphi$$ is a genuine diffeomorphism on *all* of its domain $$U$$ onto $$\varphi(U)$$. Either property is more than enough to force $$d\varphi_p$$ to be an isomorphism, but it's worth knowing a chart gives you the stronger global statement on $$U$$, not just a local one.
 
 ---
 
@@ -913,7 +971,7 @@ is an isomorphism.
 
 The natural first reaction is: *aren't $$T_pU$$ and $$T_pM$$ the exact same object? Why even state this, let alone prove it?*
 
-That intuition is correct *in spirit* — and indeed Lee explicitly says we'll identify these from now on. But the proposition is doing real work, because formally $$T_pU$$ and $$T_pM$$ are **not the same set**. They become "the same" only because of this proposition.
+That intuition is correct *in spirit*, and indeed Lee explicitly says we'll identify these from now on. But the proposition is doing real work, because formally $$T_pU$$ and $$T_pM$$ are **not the same set**. They become "the same" only because of this proposition.
 
 ### 8.1] Why they're formally different
 
@@ -925,7 +983,7 @@ $$
 
 satisfying the Leibniz rule. The crucial point is that the input is a function defined on **all of $$M$$**.
 
-Now what is a tangent vector at $$p \in U$$? It's a derivation on $$C^\infty(U)$$ at $$p$$ — a linear map
+Now what is a tangent vector at $$p \in U$$? It's a derivation on $$C^\infty(U)$$ at $$p$$: a linear map
 
 $$
 w : C^\infty(U) \to \mathbb{R}
@@ -933,7 +991,7 @@ $$
 
 whose input is a function defined on **all of $$U$$**, which is a strictly smaller domain.
 
-These act on **different function spaces**. An element of $$T_pU$$ eats functions on $$U$$; an element of $$T_pM$$ eats functions on $$M$$. So as sets, $$T_pU \not\subseteq T_pM$$ and $$T_pM \not\subseteq T_pU$$ — they're not even comparable. They're two different vector spaces sitting in two different ambient categories of linear functionals.
+These act on **different function spaces**. An element of $$T_pU$$ eats functions on $$U$$; an element of $$T_pM$$ eats functions on $$M$$. So as sets, $$T_pU \not\subseteq T_pM$$ and $$T_pM \not\subseteq T_pU$$; they're not even comparable. They're two different vector spaces sitting in two different ambient categories of linear functionals.
 
 ### 8.2] What the proposition actually claims
 
@@ -951,7 +1009,7 @@ The proposition is not saying "these spaces are equal." It's saying "this partic
 
 The proof relies on a deep fact: **derivations only see the local behavior of functions** (Lee's Proposition 3.8, the lemma right before this one). This means if two functions agree in a tiny neighborhood of $$p$$, every derivation at $$p$$ gives them the same value.
 
-But proving the isomorphism requires more than just locality — it requires that smooth functions on $$U$$ can be **extended** to smooth functions on $$M$$. This is the **extension lemma for smooth functions**, which itself relies on the existence of bump functions, which in turn relies on the manifold being a smooth manifold (paracompact, etc.). The argument breaks roughly into:
+But proving the isomorphism requires more than just locality: it requires that smooth functions on $$U$$ can be **extended** to smooth functions on $$M$$. This is the **extension lemma for smooth functions**, which itself relies on the existence of bump functions, which in turn relies on the manifold being a smooth manifold (paracompact, etc.). The argument breaks roughly into:
 
 **Injectivity of $$d\iota_p$$:** Suppose $$w \in T_pU$$ and $$d\iota_p(w) = 0$$. Take any $$f \in C^\infty(U)$$. Pick a small ball $$B$$ around $$p$$ whose closure is in $$U$$. The extension lemma gives a smooth function $$\tilde f \in C^\infty(M)$$ that equals $$f$$ on $$B$$. Now apply $$w$$ to $$f$$: since $$f$$ and $$\tilde f|_U$$ agree near $$p$$, locality says $$w(f) = w(\tilde f|_U) = w(\tilde f \circ \iota) = d\iota_p(w)(\tilde f) = 0$$. So $$w$$ kills everything $$\Rightarrow w = 0$$.
 
@@ -961,7 +1019,7 @@ So the proof is doing two non-trivial things: (1) invoking the existence of smoo
 
 ### 8.4] The deeper moral
 
-The proposition is a *bridge between two different formal definitions of the same intuitive object*. The intuition that "a tangent vector at $$p$$ shouldn't care whether $$p$$ is sitting inside $$U$$ or inside $$M$$ — it's the same geometric arrow" is exactly right. The proposition is what *makes* that intuition rigorous. Without it, you'd be stuck saying "well, $$T_pU$$ and $$T_pM$$ are different vector spaces by definition, so how do I compare them?"
+The proposition is a *bridge between two different formal definitions of the same intuitive object*. The intuition that "a tangent vector at $$p$$ shouldn't care whether $$p$$ is sitting inside $$U$$ or inside $$M$$; it's the same geometric arrow" is exactly right. The proposition is what *makes* that intuition rigorous. Without it, you'd be stuck saying "well, $$T_pU$$ and $$T_pM$$ are different vector spaces by definition, so how do I compare them?"
 
 After the proposition, Lee remarks that from then on we identify $$T_pU$$ with $$T_pM$$, on the grounds that $$d\iota_p(v)$$ is *the same derivation* as $$v$$, merely regarded as acting on functions defined on the larger manifold rather than on $$U$$.
 
@@ -969,7 +1027,7 @@ That remark is doing a lot of work. The phrase "the same derivation" is meaningf
 
 ### 8.5] Why this matters in practice
 
-This identification is what lets you use **coordinate charts** to do calculations. A chart $$(U, \varphi)$$ is defined only on an open subset $$U \subseteq M$$, so strictly speaking it gives you a basis $$\partial/\partial x^i|_p$$ for $$T_pU$$, not $$T_pM$$. But because of this proposition, you can transfer that basis to $$T_pM$$ and use it to compute things globally. Every concrete tangent-vector calculation you'll do depends on this identification working — including everything in §6 and §11 of this post.
+This identification is what lets you use **coordinate charts** to do calculations. A chart $$(U, \varphi)$$ is defined only on an open subset $$U \subseteq M$$, so strictly speaking it gives you a basis $$\partial/\partial x^i|_p$$ for $$T_pU$$, not $$T_pM$$. But because of this proposition, you can transfer that basis to $$T_pM$$ and use it to compute things globally. Every concrete tangent-vector calculation you'll do depends on this identification working, including everything in §6 and §11 of this post.
 
 It's also what justifies the dimension count. The proof that $$\dim T_pM = n$$ (Lee Proposition 3.10) chains together:
 
@@ -985,13 +1043,13 @@ So: the intuition is right, but the proposition is the formal handshake that let
 
 ## 9] $$T_pM$$ has no canonical isomorphism with $$\mathbb{R}^n$$
 
-We have just built a chain of isomorphisms ending in $$T_pM \cong \mathbb{R}^n$$. It is therefore extremely important to understand in what sense this isomorphism is *not* canonical — because this is one of the central conceptual points of the whole subject.
+We have just built a chain of isomorphisms ending in $$T_pM \cong \mathbb{R}^n$$. It is therefore extremely important to understand in what sense this isomorphism is *not* canonical, because this is one of the central conceptual points of the whole subject.
 
 ### 9.1] What "no canonical isomorphism" means
 
-You might think: "$$T_pM$$ is an $$n$$-dimensional real vector space, and $$\mathbb{R}^n$$ is an $$n$$-dimensional real vector space — so aren't they just *the same thing*?"
+You might think: "$$T_pM$$ is an $$n$$-dimensional real vector space, and $$\mathbb{R}^n$$ is an $$n$$-dimensional real vector space, so aren't they just *the same thing*?"
 
-They are *abstractly* isomorphic — any two $$n$$-dimensional real vector spaces are. But **isomorphisms are not unique**. There are infinitely many different isomorphisms $$T_pM \to \mathbb{R}^n$$, and none of them is *preferred* or *naturally singled out* by the structure of $$M$$ alone.
+They are *abstractly* isomorphic: any two $$n$$-dimensional real vector spaces are. But **isomorphisms are not unique**. There are infinitely many different isomorphisms $$T_pM \to \mathbb{R}^n$$, and none of them is *preferred* or *naturally singled out* by the structure of $$M$$ alone.
 
 A **canonical isomorphism** would be one that:
 
@@ -1009,9 +1067,9 @@ $$
 
 is an isomorphism. It sends the coordinate basis vectors $$\partial/\partial x^i|_p$$ to the standard basis vectors of $$\mathbb{R}^n$$.
 
-But **this depends on your choice of chart**. If you pick a different chart $$(U, \psi)$$, you get a *different* isomorphism — the two are related by the Jacobian of the transition map $$\psi \circ \varphi^{-1}$$. There's no intrinsic reason to prefer one chart over another.
+But **this depends on your choice of chart**. If you pick a different chart $$(U, \psi)$$, you get a *different* isomorphism; the two are related by the Jacobian of the transition map $$\psi \circ \varphi^{-1}$$. There's no intrinsic reason to prefer one chart over another.
 
-So $$T_pM \cong \mathbb{R}^n$$, yes — but only *after you make an arbitrary choice*.
+So $$T_pM \cong \mathbb{R}^n$$, yes, but only *after you make an arbitrary choice*.
 
 ### 9.3] Contrast: when a canonical isomorphism *does* exist
 
@@ -1021,9 +1079,9 @@ $$
 v \mapsto D_v\big|_a, \quad \text{where } D_v\big|_a f = \frac{d}{dt}\bigg|_{t=0} f(a + tv).
 $$
 
-This doesn't require picking any basis or chart — you use the linear structure of $$V$$ itself to "translate" vectors to the point $$a$$. It works the same way for everyone.
+This doesn't require picking any basis or chart; you use the linear structure of $$V$$ itself to "translate" vectors to the point $$a$$. It works the same way for everyone.
 
-Similarly, for a **product manifold** $$M \times N$$, there's a canonical isomorphism $$T_{(p,q)}(M \times N) \cong T_pM \oplus T_qN$$, defined purely by the projections — no choices needed. (This is Lee Proposition 3.14.)
+Similarly, for a **product manifold** $$M \times N$$, there's a canonical isomorphism $$T_{(p,q)}(M \times N) \cong T_pM \oplus T_qN$$, defined purely by the projections, with no choices needed. (This is Lee Proposition 3.14.)
 
 This contrast is important enough that it gets its own detailed section below (§10).
 
@@ -1034,9 +1092,9 @@ The phrase "no canonical isomorphism" is really a statement about **what structu
 - A general smooth manifold has only a *smooth structure* (overlapping charts, transition maps). That's not enough to single out a preferred basis for $$T_pM$$.
 - A vector space has *linear structure*, which is exactly the extra ingredient needed to build the canonical identification.
 
-This is also why the tangent–cotangent isomorphism $$T_pM \cong T_p^*M$$ (identifying tangent and cotangent vectors) is **not canonical** either — it requires a choice of Riemannian metric. Without a metric, there's no preferred way to "lower an index." We will return to this at length when we discuss the cotangent space and, later, musical isomorphisms.
+This is also why the tangent–cotangent isomorphism $$T_pM \cong T_p^*M$$ (identifying tangent and cotangent vectors) is **not canonical** either: it requires a choice of Riemannian metric. Without a metric, there's no preferred way to "lower an index." We will return to this at length when we discuss the cotangent space and, later, musical isomorphisms.
 
-**Short summary:** $$T_pM$$ is always isomorphic to $$\mathbb{R}^n$$, but the isomorphism requires picking a coordinate chart — an arbitrary choice. "No canonical isomorphism" means there's no isomorphism that the manifold structure itself selects for you.
+**Short summary:** $$T_pM$$ is always isomorphic to $$\mathbb{R}^n$$, but the isomorphism requires picking a coordinate chart, an arbitrary choice. "No canonical isomorphism" means there's no isomorphism that the manifold structure itself selects for you.
 
 ---
 
@@ -1068,7 +1126,7 @@ To form $$a + tv$$, you need three operations:
 
 **2. Vector addition.** You then need to add the point $$a$$ and the vector $$tv$$ to get another point $$a + tv \in V$$. This requires $$V$$ to have an addition operation.
 
-**3. The fact that points and vectors live in the same space.** This is the subtle one. On a generic manifold $$M$$, a point $$p$$ and a "tangent vector at $$p$$" are very different kinds of objects — you cannot add them. But on a vector space $$V$$, every element is *simultaneously* a point and a vector, because $$V$$ is its own tangent space (in a sense we're about to make precise). So the expression "$$a + tv$$" makes sense: $$a$$ is being treated as a point, $$v$$ as a displacement, and their sum is a new point.
+**3. The fact that points and vectors live in the same space.** This is the subtle one. On a generic manifold $$M$$, a point $$p$$ and a "tangent vector at $$p$$" are very different kinds of objects: you cannot add them. But on a vector space $$V$$, every element is *simultaneously* a point and a vector, because $$V$$ is its own tangent space (in a sense we're about to make precise). So the expression "$$a + tv$$" makes sense: $$a$$ is being treated as a point, $$v$$ as a displacement, and their sum is a new point.
 
 The curve $$\gamma(t) = a + tv$$ is a smooth curve in $$V$$ passing through $$a$$ at $$t = 0$$, and the derivation $$D_v|_a$$ is precisely the velocity of this curve at $$t = 0$$, acting on $$f$$.
 
@@ -1092,7 +1150,7 @@ That's exactly what "canonical" means: every step of the construction is forced 
 
 Lee's proof of Proposition 3.13 says, in effect, that once we choose a basis for $$V$$, the argument from Proposition 3.2 shows both that $$D_v|_a$$ is a derivation at $$a$$ and that $$v \mapsto D_v|_a$$ is an isomorphism.
 
-This sentence often confuses people — *didn't he just say a basis is required?* The answer is: a basis is used to **prove** that $$\Phi$$ is an isomorphism (because the proof technique borrows from the $$\mathbb{R}^n$$ case, which needed coordinates). But the **definition** of $$\Phi$$ itself, given by the formula above, used no basis at all. Different bases would give different proofs of the same fact, but they're all proving that the *same* map $$\Phi$$ is an isomorphism. The map exists and is well-defined before any basis is mentioned. Lee himself flags this explicitly: the isomorphism is canonically defined, notwithstanding the fact that a basis was used to prove it is one.
+This sentence often confuses people: *didn't he just say a basis is required?* The answer is: a basis is used to **prove** that $$\Phi$$ is an isomorphism (because the proof technique borrows from the $$\mathbb{R}^n$$ case, which needed coordinates). But the **definition** of $$\Phi$$ itself, given by the formula above, used no basis at all. Different bases would give different proofs of the same fact, but they're all proving that the *same* map $$\Phi$$ is an isomorphism. The map exists and is well-defined before any basis is mentioned. Lee himself flags this explicitly: the isomorphism is canonically defined, notwithstanding the fact that a basis was used to prove it is one.
 
 This is a recurring distinction worth internalizing: *using* a basis to prove something is fine; *needing* a basis to even define something is what makes a construction non-canonical.
 
@@ -1106,7 +1164,7 @@ Combining this with §8, if $$M$$ is an *open submanifold* of a vector space $$V
 
 ### 10.6] Where it breaks
 
-On a general manifold like the sphere $$S^2$$, this identification breaks down completely. There's no way to "add" two points on $$S^2$$ (what would the North Pole plus Tokyo even mean?). The whole construction "$$a + tv$$" fails at step 2 above. So you genuinely need the more abstract derivation-based definition of tangent vectors — and the resulting tangent space is not canonically anything except itself.
+On a general manifold like the sphere $$S^2$$, this identification breaks down completely. There's no way to "add" two points on $$S^2$$ (what would the North Pole plus Tokyo even mean?). The whole construction "$$a + tv$$" fails at step 2 above. So you genuinely need the more abstract derivation-based definition of tangent vectors, and the resulting tangent space is not canonically anything except itself.
 
 ---
 
@@ -1116,11 +1174,68 @@ Perhaps not so surprisingly, the definitions in §2.1 and §2.2 are compatible a
 
 **From curves to derivations:**
 
-[TODO: given $$\gamma$$ with $$\gamma(0) = p$$, define $$v_\gamma(f) := \frac{d}{dt}\big|_{t=0}(f \circ \gamma)$$; check linearity and Leibniz; check that $$\gamma_1 \sim \gamma_2 \Rightarrow v_{\gamma_1} = v_{\gamma_2}$$ so the map is well defined on equivalence classes. Note that §12.1 below already carries out the coordinate computation in full, so this section can largely cite it.]
+Let $$\gamma: (-\epsilon, \epsilon) \to M$$ be smooth with $$\gamma(0) = p$$. The natural thing a curve can do to a function is to restrict it to the curve and differentiate:
+
+$$
+v_\gamma(f) := \frac{d}{dt}\Big|_{t=0} (f \circ \gamma)(t), \qquad f \in C^\infty(M).
+$$
+
+This is exactly the "walk along the circle and watch the height change" computation of §0, with no ambient space in sight. Three things need checking.
+
+*Linearity.* $$(af + bg)\circ\gamma = a(f\circ\gamma) + b(g \circ\gamma)$$, and $$\frac{d}{dt}$$ is linear.
+
+*Leibniz.* $$(fg)\circ\gamma = (f\circ\gamma)(g\circ\gamma)$$ is a product of two real functions of $$t$$, so the ordinary product rule gives
+
+$$
+v_\gamma(fg) = (f\circ\gamma)(0)\,\frac{d}{dt}\Big|_{0}(g\circ\gamma) + (g\circ\gamma)(0)\,\frac{d}{dt}\Big|_{0}(f\circ\gamma) = f(p)\,v_\gamma(g) + g(p)\,v_\gamma(f).
+$$
+
+So $$v_\gamma$$ is a derivation at $$p$$. (Here we see the Leibniz rule of §4 appear for free: it is literally the product rule from first-year calculus.)
+
+*Well defined on equivalence classes.* Pick a chart $$(U, \varphi)$$ around $$p$$ and write $$\varphi\circ\gamma(t) = (\gamma^1(t), \dots, \gamma^n(t))$$. The computation of §13.1.6 to §13.1.8 below (done there for a general curve $$c$$ at time $$t_0$$) says that
+
+$$
+v_\gamma(f) = \sum_{i=1}^n \dot\gamma^i(0)\,\frac{\partial (f\circ\varphi^{-1})}{\partial u^i}\big(\varphi(p)\big), \qquad\text{that is,}\qquad v_\gamma = \sum_{i=1}^n \dot\gamma^i(0)\,\frac{\partial}{\partial x^i}\Big|_p .
+$$
+
+The right-hand side depends on $$\gamma$$ only through the chart velocity $$(\dot\gamma^1(0), \dots, \dot\gamma^n(0)) = \frac{d}{dt}\big|_{0}\varphi(\gamma(t))$$. That vector is precisely what the equivalence relation of §2.1 compares. So $$\gamma_1 \sim \gamma_2$$ implies $$v_{\gamma_1} = v_{\gamma_2}$$, and
+
+$$
+\Theta: \{\text{curves through } p\}/\!\sim\ \longrightarrow\ T_pM, \qquad [\gamma] \mapsto v_\gamma
+$$
+
+is a well-defined map. It is also injective. If $$v_{\gamma_1} = v_{\gamma_2}$$, apply both to the coordinate functions $$x^j$$ (as germs, see §2.3): $$v_\gamma(x^j) = \dot\gamma^j(0)$$ by the formula above, so the chart velocities agree and $$\gamma_1 \sim \gamma_2$$.
+
+Back to the circle of §0 for a sanity check. With the angle chart $$\theta$$ near $$p = (1, 0)$$ and $$\gamma(t) = (\cos t, \sin t)$$, we have $$\theta(\gamma(t)) = t$$, so $$v_\gamma = \frac{\partial}{\partial \theta}\big|_p$$. Applied to the height $$f = y$$, whose coordinate expression is $$\sin\theta$$, it gives $$\cos 0 = 1$$, which matches the extrinsic answer $$\nabla f(p) \cdot (0, 1) = 1$$ from §0.
 
 **From derivations to curves:**
 
-[TODO: given a derivation $$v = \sum_i v^i \partial/\partial x^i|_p$$, produce the curve $$\gamma(t) = \varphi^{-1}(\varphi(p) + t(v^1,\dots,v^n))$$ for small $$t$$ and check $$v_\gamma = v$$; then check the two constructions are mutually inverse.]
+Now go the other way. Let $$v \in T_pM$$ be a derivation. By §6 it has a unique expansion
+
+$$
+v = \sum_{i=1}^n v^i\,\frac{\partial}{\partial x^i}\Big|_p
+$$
+
+in the chart $$(U, \varphi)$$. We need a curve whose velocity is $$v$$, and the chart hands us one: go to $$\mathbb{R}^n$$, walk along a straight line with velocity $$(v^1, \dots, v^n)$$, and come back.
+
+$$
+\gamma_v(t) = \varphi^{-1}\big(\varphi(p) + t\,(v^1, \dots, v^n)\big).
+$$
+
+Because $$\varphi(U)$$ is open, the point $$\varphi(p) + t(v^1, \dots, v^n)$$ stays inside it for $$|t| < \epsilon$$ with $$\epsilon$$ small enough, so $$\gamma_v$$ is a smooth curve in $$M$$ with $$\gamma_v(0) = p$$. (This is the one place where "$$a + tv$$" from §10 gets used on a manifold, and notice that we are allowed to use it only inside a chart, where the linear structure is borrowed from $$\mathbb{R}^n$$.) In coordinates, $$\varphi\circ\gamma_v(t) = \varphi(p) + t(v^1, \dots, v^n)$$, so $$\dot\gamma_v^i(0) = v^i$$, and the formula from the first half gives
+
+$$
+v_{\gamma_v} = \sum_{i=1}^n v^i\,\frac{\partial}{\partial x^i}\Big|_p = v.
+$$
+
+So $$\Theta$$ is surjective. Put together:
+
+- *Derivation, then curve, then derivation:* $$v \mapsto [\gamma_v] \mapsto v_{\gamma_v} = v$$, as just computed.
+- *Curve, then derivation, then curve:* $$[\gamma] \mapsto v_\gamma \mapsto [\gamma_{v_\gamma}]$$. The derivation $$v_\gamma$$ has components $$\dot\gamma^i(0)$$, so $$\gamma_{v_\gamma}$$ is the straight line in the chart with the same velocity as $$\varphi\circ\gamma$$. The two curves have equal chart velocities, hence $$[\gamma_{v_\gamma}] = [\gamma]$$.
+
+The two constructions are mutually inverse, and $$\Theta$$ is a bijection between equivalence classes of curves and derivations at $$p$$.
+
+Two remarks. First, the set of curve classes has no obvious vector space structure (we can't add two curves on a sphere), but the bijection lets us borrow one: $$[\gamma_1] + [\gamma_2]$$ is the class whose chart velocity is the sum of the chart velocities. This depends on a chart only in appearance. Since $$\Theta$$ is defined without charts (the formula for $$v_\gamma$$ is $$\frac{d}{dt}(f\circ\gamma)$$, nothing more), the transported structure is the same whichever chart we use. Second, the curve $$\gamma_v$$ itself does depend on the chart (a different chart gives a different curve through $$p$$), but its *class* doesn't, which is all we asked for. This is the general pattern: individual representatives depend on choices, and the equivalence class is what's canonical.
 
 ---
 
@@ -1295,7 +1410,7 @@ $$
 These are **actual vectors in $$ \mathbb{R}^3 $$** tangent to $$ S^2 $$.
 
 > Important:  
-> This is **not the definition** of coordinate vector fields —  
+> This is **not the definition** of coordinate vector fields;  
 > it is a **representation** using the embedding.
 
 Consequently, we could act on functions without pulling back to coordinate space:
@@ -1381,7 +1496,7 @@ then as a vector in $$\mathbb{R}^3$$: $$X_p = a \frac{\partial F}{\partial \thet
 
 $$X_p(f) = \nabla \tilde{f}(p) \cdot X_p.$$
 
-Notice that for this computation no coordinate pullback is required. But to be crystal clear, we do __not__ compute the vector field "without coordinates". We simply replaced intrinsic coordinates on $$\mathbb{S}^2$$ by ambient Cartesian coordinates in $$\mathbb{R}^3$$. So coordinates are still there — just in a different space.
+Notice that for this computation no coordinate pullback is required. But to be crystal clear, we do __not__ compute the vector field "without coordinates". We simply replaced intrinsic coordinates on $$\mathbb{S}^2$$ by ambient Cartesian coordinates in $$\mathbb{R}^3$$. So coordinates are still there, just in a different space.
 
 ---
 
@@ -1393,7 +1508,7 @@ X_p(f) = \nabla \tilde f(p) \cdot X_p
 }
 $$
 
-This identity guarantees consistency between 1] the derivation definition and 2] the embedded vector representation (Question: is this just chain rule?). It explains why the extrinsic calculation agrees with the intrinsic definition. If we have a nice embedding, two views are nice. However, if we go to the general abstract case without the ambient space, we could only assort to the intrinsic definition — which is exactly the situation §5 described.
+This identity guarantees consistency between 1] the derivation definition and 2] the embedded vector representation (Question: is this just chain rule?). It explains why the extrinsic calculation agrees with the intrinsic definition. If we have a nice embedding, two views are nice. However, if we go to the general abstract case without the ambient space, we could only assort to the intrinsic definition, which is exactly the situation §5 described.
 
 ---
 
@@ -1476,7 +1591,7 @@ Viewed from another perspective, this indicates that a function that is identica
 > $$
 > T_pS = \{v \in T_pM : vf = 0 \text{ whenever } f \in C^\infty(M) \text{ and } f|_S = 0\}.
 > $$
-> Note that this is a *linear* condition on $$v$$ — which is exactly why $$T_pS$$ comes out as a genuine subspace of $$T_pM$$, per the machinery of §3.5.
+> Note that this is a *linear* condition on $$v$$, which is exactly why $$T_pS$$ comes out as a genuine subspace of $$T_pM$$, per the machinery of §3.5.
 
 ---
 
@@ -1511,7 +1626,7 @@ One of the advantages of the intrinsic view is that it is independent of coordin
 
 Firstly, note that tangent/cotangent space is an intrinsic property. A usual image of interpreting tangent space is $$S^2$$ embedded in $$\mathbb{R}^3$$. Our definition above does not require so, and in fact the shift of perspective from extrinsic into intrinsic properties of geometric objects is a grand evolution starting from Gauss and Riemann. 
 
-[TODO: An illustrative figure of a sphere embedded in Euclidean space]
+The usual picture goes like this. A unit sphere sits in $$\mathbb{R}^3$$, and a flat sheet of paper rests on top of it, touching only at the north pole. The sheet is the plane $$z = 1$$, and every arrow drawn on it with its tail at the touching point is a tangent vector (this is the plane $$T_NS^2 = \{(a, b, 0)\}$$ of §0, translated up to $$N$$). Tilt the sheet to touch the sphere at another point $$p$$ and we get $$T_pS^2$$, the plane perpendicular to the radius through $$p$$. The picture is honest, but it uses the room around the sphere: the sheet lives in $$\mathbb{R}^3$$, not on $$S^2$$. Now imagine an ant who lives on the sphere and has no access to the third dimension. She has no sheet of paper. What she does have are paths she can walk along and quantities (temperature, altitude) she can measure as she walks. Those are exactly the two ingredients of §2.1 and §2.2, and they are why the intrinsic definitions work for the ant as well as for us.
 
 ### 13.1] Abuse of notation
 
@@ -1628,7 +1743,7 @@ This definition proceeds in three steps:
 
 These vectors form a basis of $$ T_pM $$, as we know from above.
 
-> Note the two identifications quietly at work in the phrase "for all smooth functions $$f$$ defined near $$p$$": we are applying a derivation to a function that is *not* defined on all of $$M$$. That this is legitimate is exactly the content of §8 — $$T_pU \cong T_pM$$ canonically, so any tangent vector at $$p$$ can be unambiguously applied to functions defined only in a neighborhood of $$p$$.
+> Note the two identifications quietly at work in the phrase "for all smooth functions $$f$$ defined near $$p$$": we are applying a derivation to a function that is *not* defined on all of $$M$$. That this is legitimate is exactly the content of §8: $$T_pU \cong T_pM$$ canonically, so any tangent vector at $$p$$ can be unambiguously applied to functions defined only in a neighborhood of $$p$$.
 
 ---
 
@@ -1955,7 +2070,7 @@ Open submanifold: T_pU ≅ T_pM (Lee 3.9)         (§8)
 dim T_pM = n, coordinate basis ∂/∂x^i|_p        (§6, Lee 3.10)
         │
         ▼
-T_pM ≅ ℝⁿ — but NOT canonically                 (§9)
+T_pM ≅ ℝⁿ, but NOT canonically                  (§9)
    contrast: T_aV ≅ V IS canonical               (§10)
 ```
 
@@ -1965,6 +2080,6 @@ Every arrow in that diagram is a place where a "seemingly obvious" identificatio
 
 ## References
 
-- J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed. — Ch. 3 (Tangent Vectors): Prop. 3.2, 3.6, 3.8, 3.9, 3.10, 3.13, 3.14; Ch. 5 (Submanifolds): Prop. 5.37.
-- L. W. Tu, *An Introduction to Manifolds*, 2nd ed. — Thm. 2.2; Prop. 6.10, 6.11; Cor. 8.6.
-- J. M. Lee, *Introduction to Topological Manifolds* — for the topological substrate (§5.2).
+- J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Ch. 3 (Tangent Vectors): Prop. 3.2, 3.6, 3.8, 3.9, 3.10, 3.13, 3.14; Ch. 5 (Submanifolds): Prop. 5.37.
+- L. W. Tu, *An Introduction to Manifolds*, 2nd ed., Thm. 2.2; Prop. 6.10, 6.11; Cor. 8.6.
+- J. M. Lee, *Introduction to Topological Manifolds*, for the topological substrate (§5.2).

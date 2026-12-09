@@ -2,7 +2,7 @@
 layout: post
 title: "Manifold and Riemannian Geometry (X+1): Connections, Parallel Transport, and Geodesics"
 date: 2026-03-10 11:48:52
-description: Exploration of Connection
+description: Connections, covariant derivatives, parallel transport, geodesics, and the Levi-Civita connection
 series: Manifold and Riemannian Geometry
 # thumbnail: /assets/img/blogs/spd.png
 tags: 
@@ -21,6 +21,8 @@ toc:
 ---
 
 This is episode X on the Manifold and Riemannian Geometry series. Today we will be exploring more on tangent vectors, vector fields, another key concept about how to relate tangent spaces together, and many other derivative notions crucial for the development of Riemannian Geometry. 
+
+Where does this post sit in the series? In [Manifold and Riemannian Geometry (4)]({% post_url 2026-03-06-Manifold(4)-VectorFields %}) we met vector fields, their flows, and the Lie derivative, a way of differentiating one vector field along another that needs no extra structure at all. In [Manifold and Riemannian Geometry (X)]({% post_url 2026-02-24-Manifold(X)-metric %}) we put an inner product on every tangent space. Here we ask a question that sits between the two: how do we differentiate a vector field in a single direction $$v \in T_pM$$, and how do we carry a vector from one point to another along a curve? The answer (a connection) will give us parallel transport and geodesics, and in [the next post]({% post_url 2026-03-15-Manifold(X+2)-curvature %}) it will give us curvature.
 
 
 ## 0] Intuition and Introduction: Directional Derivatives
@@ -44,7 +46,7 @@ Point Derivation (Geometry)
 $$X[f] = X^i \frac{\partial f}{\partial x^i}$$
 $$Xf = (y^3 - 2x^2y + 3x)$$
 
-This confirms that in differential geometry, a tangent vector $$X$$ is rigorously defined as a point derivation: an operator that mimics the directional derivative by satisfying the Leibniz rule (please see my [previous blog]({% post_url 2025-08-25-Research(2)-constraint-learning %}) on the definition and interpretation of tangent vectors).
+This confirms that in differential geometry, a tangent vector $$X$$ is rigorously defined as a point derivation: an operator that mimics the directional derivative by satisfying the Leibniz rule (please see my [previous blog]({% post_url 2025-09-17-Manifold(2)-tangent-cotangent %}) on the definition and interpretation of tangent vectors).
 
 ### 2) Derivative of a Vector Field ($$D_X V$$)
 This derivative measures how the vector field $$V$$ changes as we move in the direction $$X$$. In $$\mathbb{R}^3$$, this is calculated by taking the directional derivative of each component of $$V$$.
@@ -83,6 +85,8 @@ So we need a rule that tells us:
 
 This rule is an **affine connection**. And we __choose__ such a rule. 
 
+A reader of [Manifold (4)]({% post_url 2026-03-06-Manifold(4)-VectorFields %}) might object here: we already have a way to differentiate $$Y$$ along $$X$$ without choosing anything, namely the Lie derivative $$\mathcal{L}_X Y = [X, Y]$$, which drags $$Y$$ back along the flow of $$X$$. The catch is that $$\mathcal{L}_X Y$$ at $$p$$ depends on $$X$$ in a whole neighborhood of $$p$$ (it uses the flow), so it cannot answer "how does $$Y$$ change in the direction of the single vector $$v \in T_pM$$?". Manifold (4) §3.4 shows this with an explicit pair of fields that agree at a point but have different Lie derivatives, and puts the two notions side by side in a table. A connection is exactly the extra structure that buys us that pointwise dependence on the direction.
+
 ---
 
 ## 2] Definition of an Affine Connection
@@ -110,9 +114,11 @@ $$
 \nabla_X (fY) = X(f)Y + f\nabla_X Y
 $$
 
-where $X(f) = Xf$ is the directional derivative of $$f$$. This last property is crucial, as it mirrors ordinary differentiation (notice that we also require the definition of derivation when in tangent vector to also satisfy the Leibniz rule).
+where $$X(f) = Xf$$ is the directional derivative of $$f$$. This last property is crucial, as it mirrors ordinary differentiation (notice that we also require the definition of derivation when in tangent vector to also satisfy the Leibniz rule).
 
 Also note that this definition does **not** require a metric.
+
+The first rule is the one the Lie derivative breaks. Linearity over *functions* $$f$$ in the slot $$X$$ means that $$(\nabla_X Y)_p$$ only depends on the vector $$X_p$$, so $$\nabla_v Y$$ makes sense for a single $$v \in T_pM$$. In the slot $$Y$$ we only ask for the Leibniz rule, and that is what keeps $$\nabla$$ a derivative of $$Y$$ rather than a tensor: $$(\nabla_X Y)_p$$ still depends on $$Y$$ near $$p$$.
 
 ---
 
@@ -139,7 +145,7 @@ $$
 \nabla_{\frac{\partial}{\partial x_i}}\frac{\partial}{\partial x_j} = \sum_{k = 1}^n \Gamma^k_{ij} \frac{\partial}{\partial x_k}
 $$
 
-We use above the Einstein summation notation as convention (to simplify notations). In below, whenever summation might be obvious I will drop it. Here the $\Gamma^k_{ij}$ are called the ``Christoffel symbols``, which tell us how the coordinate basis vectors change as we move.
+We use above the Einstein summation notation as convention (to simplify notations). In below, whenever summation might be obvious I will drop it. Here the $$\Gamma^k_{ij}$$ are called the ``Christoffel symbols``, which tell us how the coordinate basis vectors change as we move.
 
 Now use the above notation, say for two vector fields:
 
@@ -210,7 +216,17 @@ Recall that Gauss proved in his Theorema Egregium that
 
 They can exist abstractly.
 
-TODO: That means to talk about intrinsic geometry we need to define a metric first? Also, the definition of Riemannian metric has nothing to do with the embedding. 
+This raised two questions for me when I first read it. Does it mean that to talk about intrinsic geometry we need a metric first? And if a metric is what decides the geometry, where does the metric come from when there is no ambient space to inherit it from?
+
+The answer to the first is yes, at least for the kind of geometry Gauss and Riemann had in mind. "Intrinsic" means "can be computed by someone living on the surface, who can only measure lengths and angles inside it". That person's measuring tools are exactly a Riemannian metric $$g$$: an inner product $$g_p$$ on each tangent space $$T_pM$$, varying smoothly with $$p$$. Lengths of curves, angles, areas, geodesics as shortest paths and Gaussian curvature are all built from $$g$$ and nothing else. (We will see below that a few notions, such as parallel transport and "straightest" curves, need even less: only a connection. But for lengths and for curvature in the sense of Gauss, the metric is the input.)
+
+The answer to the second is that the definition of a Riemannian metric never mentions an embedding. As in [Manifold and Riemannian Geometry (X)]({% post_url 2026-02-24-Manifold(X)-metric %}), we specify $$g$$ chart by chart as a smooth field of symmetric positive definite matrices $$g_{ij}(x)$$, and ask that the pieces agree on overlaps (they transform with the Jacobian, like the vectors in [Manifold (4)]({% post_url 2026-03-06-Manifold(4)-VectorFields %}) §0.1). An embedding $$M \subset \mathbb{R}^N$$ is one convenient way to produce such a $$g$$, by restricting the dot product of $$\mathbb{R}^N$$ to the tangent planes, but it is only one way. The hyperbolic plane is the standard example of a geometry that is better off without one. On the upper half plane $$\{(x, y) : y > 0\}$$ we just declare
+
+$$
+g = \frac{dx^2 + dy^2}{y^2},
+$$
+
+and we get a complete surface of constant curvature $$-1$$. Hilbert proved in 1901 that no complete surface of constant negative curvature can be isometrically immersed in $$\mathbb{R}^3$$ (do Carmo, *Differential Geometry of Curves and Surfaces*, §5.11). So if we insisted that geometry lives on surfaces in $$\mathbb{R}^3$$, we would lose the hyperbolic plane entirely. Going the other way, Nash's embedding theorem (1956) says every Riemannian manifold can be isometrically embedded in some $$\mathbb{R}^N$$, so we never lose anything by working abstractly. But the embedding is far from unique and $$N$$ is usually large, which is one more reason not to let it into the definitions.
 
 Consequently, if you are still thinking that a manifold is a curved surface in space, it might be helpful if you instead interpret manifold as an abstract smooth space and geometry is an additional structure placed on it. And more importantly, 
 
@@ -240,7 +256,32 @@ To answer the question why we cannot always use this trick?
 
 Using Euclidean subtraction measures the intrinsic change plus the extrinsic bending, whereas the covariant derivative isolates and includes intrinsic change only. 
 
-TODO: This leads to yet another interesting observation: is covariant derivative just a projection of the Euclidean derivative back onto the manifold?
+This leads to yet another interesting observation: is the covariant derivative just a projection of the Euclidean derivative back onto the manifold? For a submanifold with the metric it inherits, the answer is yes, and it is a good exercise to see why. It also explains the "spoiler" above.
+
+Let $$M \subset \mathbb{R}^N$$ be an embedded submanifold with the induced metric, and write $$D$$ for the ordinary derivative of $$\mathbb{R}^N$$ (differentiate each Euclidean component, as in §0). For tangent vector fields $$X, Y$$ on $$M$$, extend $$Y$$ arbitrarily to a neighborhood in $$\mathbb{R}^N$$, and define
+
+$$
+\nabla^{\top}_X Y = \big(D_X Y\big)^{\top},
+$$
+
+where $$(\cdot)^\top$$ is orthogonal projection onto $$T_pM$$. The value doesn't depend on the extension, because $$D_X Y$$ at $$p$$ only uses $$Y$$ along a curve in $$M$$ with velocity $$X_p$$.
+
+> **Proposition.** $$\nabla^\top$$ is the Levi-Civita connection of the induced metric (do Carmo, *Riemannian Geometry*, Ch. 6; Lee, *Introduction to Riemannian Manifolds*, Ch. 8).
+
+*Proof sketch.* The three rules of §2 hold for $$D$$, and projection is linear, so they hold for $$\nabla^\top$$ (for the Leibniz rule, $$(D_X(fY))^\top = ((Xf)Y + fD_XY)^\top = (Xf)Y + f(D_XY)^\top$$ because $$Y$$ is already tangent). For metric compatibility, use the product rule in $$\mathbb{R}^N$$: $$X\langle Y, Z\rangle = \langle D_X Y, Z\rangle + \langle Y, D_X Z\rangle$$. Since $$Z$$ is tangent, the normal part of $$D_X Y$$ is orthogonal to $$Z$$ and drops out of $$\langle D_X Y, Z\rangle$$, so we may replace $$D_X Y$$ by its tangential part, and likewise for the second term. For torsion, the flat connection $$D$$ is torsion-free, so $$D_X Y - D_Y X = [X, Y]$$, and the bracket of two fields tangent to $$M$$ is tangent to $$M$$. Projecting both sides gives $$\nabla^\top_X Y - \nabla^\top_Y X = [X, Y]$$. By the uniqueness in §10 below, $$\nabla^\top$$ is *the* Levi-Civita connection. $$\square$$
+
+Let's test it on the unit sphere $$S^2 \subset \mathbb{R}^3$$, where the unit normal at $$p$$ is $$p$$ itself and the projection is $$w^\top = w - \langle w, p\rangle p$$.
+
+- *The equator* $$\gamma(t) = (\cos t, \sin t, 0)$$. Its ambient acceleration is $$\gamma''(t) = -(\cos t, \sin t, 0) = -\gamma(t)$$, which is purely normal. The projection is $$0$$, so $$\frac{D\gamma'}{dt} = 0$$: the equator is a geodesic, as it should be. All the acceleration we see from $$\mathbb{R}^3$$ is the sphere bending in space.
+- *A circle of latitude* $$\gamma(t) = (r\cos t, r\sin t, z_0)$$ with $$r = \sqrt{1 - z_0^2}$$. Now $$\gamma'' = (-r\cos t, -r\sin t, 0)$$ and $$\langle \gamma'', \gamma\rangle = -r^2$$, so
+$$
+\frac{D\gamma'}{dt} = \gamma'' + r^2\gamma = \big(-rz_0^2\cos t,\ -rz_0^2\sin t,\ r^2 z_0\big),
+$$
+using $$1 - r^2 = z_0^2$$. Its length is $$r\lvert z_0\rvert\sqrt{z_0^2 + r^2} = r\lvert z_0\rvert$$. This is nonzero unless $$z_0 = 0$$, so latitudes other than the equator are not geodesics. Dividing by the squared speed $$r^2$$ gives the geodesic curvature $$\lvert z_0\rvert / r$$, which is $$\cot\varphi$$ if $$\varphi$$ is the polar angle. A person walking east along the $$60°$$ N parallel has to keep turning left (toward the pole), even though from space the path looks like a perfectly round circle. Geodesic curvature versus the curvature we see from outside is exactly the topic of [GeoMumble (4)]({% post_url 2026-02-08-GeoMumble(4)-geodesics %}).
+
+So far the projection looks like an extrinsic recipe. The interesting part is that its *output* is intrinsic. Take the flat sheet of paper and the cylinder $$(\cos u, \sin u, v)$$ obtained by rolling it. The horizontal circle $$v = 0$$ on the cylinder has ambient acceleration $$-(\cos u, \sin u, 0)$$, which is the normal of the cylinder, so its projection is $$0$$ and the circle is a geodesic. On the unrolled paper, the same curve is a straight segment, also a geodesic. The two embeddings produce different ambient derivatives (one has a normal part, the other none), but after projection they agree, because the two induced metrics are the same. This is what the formula of §10 will make explicit: the Christoffel symbols of the Levi-Civita connection are written purely in terms of $$g_{ij}$$, so any two isometric embeddings must produce the same projected derivative.
+
+I find this a satisfying resolution of the worry above. Projection is a perfectly good way to *compute* the covariant derivative when an embedding happens to be around. It just shouldn't be the *definition*, because the definition should make sense on the hyperbolic plane too.
 
 Enough deliberation for now, let's continue our story. 
 
@@ -250,13 +291,13 @@ Enough deliberation for now, let's continue our story.
 
 In many scenarios, we are interested in how a vector field "changes" on a specific trajectory. With an affine connection defined as above, how could we calculate such change?
 
-Given a curve $$\alpha(t)$$ and vector field along the curve: $$V(t) \in T_{\alpha(t)}M$$. Again, the ordinary derivative $\frac{dV}{dt}$ makes no sense because:
+Given a curve $$\alpha(t)$$ and vector field along the curve: $$V(t) \in T_{\alpha(t)}M$$. Again, the ordinary derivative $$\frac{dV}{dt}$$ makes no sense because:
 
 $$
 \frac{dV}{dt} = \lim_{h \rightarrow 0}\frac{V(t + h) - V(t)}{h}
 $$
 
-but $$V(t+v) \in T_{\alpha(t+h)}M$$, $$V(t) \in T_{\alpha(t)}M$$, and subtraction requires vectors to live in the same space.
+but $$V(t+h) \in T_{\alpha(t+h)}M$$, $$V(t) \in T_{\alpha(t)}M$$, and subtraction requires vectors to live in the same space.
 
 To resolve this conflict and apply the defined connection, we define:
 
@@ -266,7 +307,7 @@ $$
 
 where $$\alpha'(t) = \frac{d\alpha}{dt} \in T_{\alpha(t)}M$$.
 
-which is called the `covariant derivative`. In other words, the covariant derivative along a curve is just the affine connection applied in the direction of the velocity vector. It’s not new machinery — it’s just the connection specialized to a curve.
+which is called the `covariant derivative`. In other words, the covariant derivative along a curve is just the affine connection applied in the direction of the velocity vector. There is no new machinery here: it is the connection specialized to a curve.
 
 In coordinates, if we write $$V(t) = V^k(t)\frac{\partial}{\partial x^k}$$:
 
@@ -287,7 +328,7 @@ We could interpret it this way: Imagine walking on a sphere. We carry an arrow t
 
 > The coordinate basis changes.
 
-So $$\frac{D V}{dt}$$ actually measures the true rate of change of the vector relative to/correcting for the manifold’s geometry. There are two kinds of change: 1)Intrinsic change — the vector itself changes' 2) Fake change — the coordinate frame changes. But $$\frac{D V}{dt}$$ removes the fake change. It measures intrinsic change.
+So $$\frac{D V}{dt}$$ actually measures the true rate of change of the vector relative to/correcting for the manifold’s geometry. There are two kinds of change: 1) intrinsic change, where the vector itself changes; 2) fake change, where only the coordinate frame changes. But $$\frac{D V}{dt}$$ removes the fake change. It measures intrinsic change.
 
 ---
 
@@ -311,9 +352,9 @@ $$
 
 Notice that this is just $$n$$ first order equations. Pointwise Christoffel data determines global comparison via integration.
 
-This offers us another way to think of $\frac{D V}{dt}$:
+This offers us another way to think of $$\frac{D V}{dt}$$:
 
-> Take $$V(t+h)$$, parallel transport it back to $$T_{\alpha(t)}M$$, subtract $$V(t)$$, divide by $h$. Then take the limit. 
+> Take $$V(t+h)$$, parallel transport it back to $$T_{\alpha(t)}M$$, subtract $$V(t)$$, divide by $$h$$. Then take the limit. 
 
 This is the hidden geometric definition.
 
@@ -333,25 +374,31 @@ Meaning:
 
 Geometric, this means that there is no intrinsic acceleration and the curve does not “turn” inside the manifold. This generalizes straight lines.
 
-Another physical way to interpret this is that a geodesic has only acceleration perpendicular to the surface. 
+Another physical way to interpret this is that a geodesic has only acceleration perpendicular to the surface (for a surface sitting in $$\mathbb{R}^3$$, this is the projection picture of §4: the equator of the sphere has ambient acceleration pointing straight at the center, and zero tangential part).
 
-A quick sanity check: In Euclidean space $$\mathbb{R}$$, since the basis vectors then Christoffel symbols vanish.
-
-Consequently, $$\frac{DV}{dt} = \frac{dV}{dt}$$ --- Covariant derivative reduces to ordinary derivative, and this demonstrates that the definition of connection is truly a generalization.
-
-And if we solve 
+In coordinates, write $$\alpha(t) = (x^1(t), \dots, x^n(t))$$, so that the velocity has components $$V^j = \frac{dx^j}{dt}$$. Plugging $$V = \alpha'$$ into the parallel transport equation of §6 gives the **geodesic equation**
 
 $$
-\frac{d^2\alpha^k}{dt^2}
+\frac{d^2 x^k}{dt^2}
 +
 \Gamma^k_{ij}
-\frac{dx^i}{dt}\alpha^j
-= 0
+\frac{dx^i}{dt}\frac{dx^j}{dt}
+= 0, \qquad k = 1, \dots, n.
 $$
 
-where we plug in $$V^j = \alpha^j$$,
+This is a system of second order ODEs, so a geodesic is determined by a starting point and a starting velocity (at least for a short time). That fact is what the exponential map $$\exp_p(v)$$ is built on, and it will be the starting point of the [Jacobi field post]({% post_url 2026-04-04-Manifold(X+3)-jacobi %}).
 
-we will arrive at a straight line, which is __the straight line__ in Euclidean space. 
+A quick sanity check: in Euclidean space $$\mathbb{R}^n$$ with Cartesian coordinates, the basis vectors are constant, so all Christoffel symbols vanish. Consequently $$\frac{DV}{dt} = \frac{dV}{dt}$$: the covariant derivative reduces to the ordinary derivative, which shows that the definition of a connection is a generalization of what we already had. The geodesic equation becomes $$\frac{d^2 x^k}{dt^2} = 0$$, whose solutions $$x(t) = x_0 + tv$$ are __the straight lines__ of Euclidean space, traversed at constant speed.
+
+The same plane in polar coordinates $$(r, \theta)$$ is a more instructive check, because there the Christoffel symbols are *not* zero. With the flat metric $$dr^2 + r^2 d\theta^2$$, the only nonzero ones are $$\Gamma^r_{\theta\theta} = -r$$ and $$\Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} = 1/r$$ (we can get them from the formula in §10). The geodesic equation reads
+
+$$
+\ddot r - r\dot\theta^2 = 0, \qquad \ddot\theta + \frac{2}{r}\,\dot r\,\dot\theta = 0.
+$$
+
+The second equation says $$\frac{d}{dt}(r^2\dot\theta) = r(r\ddot\theta + 2\dot r\dot\theta) = 0$$, which is conservation of angular momentum. The first says the radial acceleration is exactly the centripetal term. A straight line $$r\cos\theta = 1$$ traversed at unit speed, $$r(t) = \sqrt{1 + t^2}$$, $$\tan\theta = t$$, satisfies both (check: $$r^2\dot\theta = (1 + t^2)\cdot\frac{1}{1 + t^2} = 1$$, and $$\ddot r = (1+t^2)^{-3/2} = r\dot\theta^2$$). So the same straight lines come out, even though the equations look curved. The nonzero $$\Gamma$$'s only describe the polar grid turning, which is exactly the "fake change" of §5.
+
+One more remark before we move on. The definition $$\frac{D\alpha'}{dt} = 0$$ says a geodesic is the *straightest* curve. It says nothing about *shortest*, and it can't, because so far there is no notion of length. Once we have a metric and the Levi-Civita connection (§10), the two ideas meet. I'll come back to this in §12, with a neat trick for proving that a curve is shortest.
 
 ---
 
@@ -368,11 +415,11 @@ $$
 
 This must hold for all vector fields $$X,Y,Z,\in \mathfrak{X}(M) $$. Intuitively, this represents that the derivative of the inner product equals the inner product of the derivatives. In other words, the connection differentiates vectors in a way that respects the metric. Note that here's where we start to marry connection with metric!
 
-Another way to look at metric compatibility is through the lens of geodesic, which I think more closely epitomizes the essence of this concept: If a vector field $$V(t)$$ along a curve satisfies $$\frac{dV}{dt} = 0$$ (i.e., it's parallelly transported), then metric compatibility implies:
+Another way to look at metric compatibility is through the lens of geodesic, which I think more closely epitomizes the essence of this concept: If a vector field $$V(t)$$ along a curve satisfies $$\frac{DV}{dt} = 0$$ (i.e., it's parallelly transported), then metric compatibility implies:
 
 $$\frac{d}{dt}<V(t), V(t)> = 0$$
 
-which means that the length of the geodesic $$V(t)$$ stays constant. 
+which means that the length of $$V(t)$$ stays constant. In particular, applied to $$V = \alpha'$$ for a geodesic, the speed of a geodesic is constant. 
 
 More generally, if both $$V$$ and $$W$$ are parallel, then 
 
@@ -392,7 +439,7 @@ $$
 \nabla g = 0
 $$
 
-This means that the metric tensor has zero covariant derivative. Consequently, the metric looks “constant” under parallel transport. Notice that this generalizes the idea that in Euclidean space $$\partial_k​ \delta_{ij} = 0$$.
+This means that the metric tensor has zero covariant derivative. Consequently, the metric looks “constant” under parallel transport. Notice that this generalizes the idea that in Euclidean space $$\frac{\partial \delta_{ij}}{\partial x^k} = 0$$.
 
 A physical analogy will be that imagine each tangent space is a tiny rigid measuring device. Metric compatibility means that when we transport a measuring stick along a curve, its length does not change. If it did change, our notion of length would depend on the path we used to move it. That would be geometrically inconsistent.
 
@@ -425,9 +472,9 @@ $$
 
 that's why many people also call it symmetric. Notice that the above equation is straightforward since coordinate vector fields (coming from a coordinate chart) always commute ($$[\frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j}] = 0$$; Lie bracket has nothing to do with a connection apriori). Then just plug in $$\nabla_{X_i} X_j - \nabla_{X_j} X_i = 0$$ and the above resulst should surface naturally. In short, the symmetry of Christoffel symbols comes from both torsion-free condition and the fact that coordinate vector fields commute. 
 
-Let me state it clearly: Coordinate vector fields always commute, independent of connection. Torsion-free means the connection respects that commutation structure. The connection does not determine the Lie bracket since the Lie bracket exists before any connection is chosen. Likewise, torsion-free does not make the Lie bracket zero — it only ensures that the connection respects whatever the Lie bracket already is.
+Let me state it clearly: Coordinate vector fields always commute, independent of connection. Torsion-free means the connection respects that commutation structure. The connection does not determine the Lie bracket since the Lie bracket exists before any connection is chosen. Likewise, torsion-free does not make the Lie bracket zero; it only ensures that the connection respects whatever the Lie bracket already is.
 
-This formula appears very bizarre, what does it mean? Recall that the Lie bracket between two vector fields $$[X, Y]$$ measures failure of flows to commute. If we first flow along $$X$$ and then $$Y$$, v.s. first $$Y$$ and then $$X$$, the difference is the Lie bracket: it measures intrinsic non-commutativity of directions. Now we look at $$\nabla_X Y - \nabla_Y X$$. This is what the connection says about the difference between directions.
+This formula appears very bizarre, what does it mean? Recall that the Lie bracket between two vector fields $$[X, Y]$$ measures failure of flows to commute. If we first flow along $$X$$ and then $$Y$$, v.s. first $$Y$$ and then $$X$$, the difference is the Lie bracket: it measures intrinsic non-commutativity of directions (see [Manifold (4)]({% post_url 2026-03-06-Manifold(4)-VectorFields %}) §3.3, where the little "parallelogram" of flows fails to close by exactly $$st\,[X, Y]$$). Now we look at $$\nabla_X Y - \nabla_Y X$$. This is what the connection says about the difference between directions.
 
 Consequently, Torsion compares between 
 
@@ -449,6 +496,14 @@ Why does Riemannian geometry prefer torsion-free? Since Riemannian geometry mode
 
 In summary, a connection that is torsion-free does not introduce any artificial twisting beyond the natural commutation of vector fields.
 
+Torsion is also the place where our two ways of differentiating, the Lie derivative and the covariant derivative, finally meet. For a torsion-free connection,
+
+$$
+\mathcal{L}_X Y = [X, Y] = \nabla_X Y - \nabla_Y X.
+$$
+
+So the Lie derivative, which needs no structure at all, can be computed from *any* torsion-free connection, and the answer doesn't depend on which one we pick. In $$\mathbb{R}^n$$ with the flat connection this is the familiar coordinate formula $$[X, Y] = DY\cdot X - DX \cdot Y$$. The comparison table in [Manifold (4)]({% post_url 2026-03-06-Manifold(4)-VectorFields %}) §3.4 is a good place to see the two side by side.
+
 ---
 
 ## 10] Levi-Civita Connection
@@ -465,7 +520,7 @@ And, remarkably, there only exists exactly one such connection, which is called 
 As demanded by its defining property it removes stretching and twisting. Only intrinsic curvature remains.
 
 
-It could be shown without too much effort that the Levi-Civita connection entirely depends on the selected metric. The Christoffel symbols of the Levi-Civita Connection are thus entirely determined by the components of the metric $g_{ij}$ and their first derivatives:
+It could be shown without too much effort that the Levi-Civita connection entirely depends on the selected metric. The Christoffel symbols of the Levi-Civita Connection are thus entirely determined by the components of the metric $$g_{ij}$$ and their first derivatives:
 
 $$\boxed{\Gamma^k_{ij} = \frac{1}{2} g^{k\ell} \left( \frac{\partial g_{j\ell}}{\partial x^i} + \frac{\partial g_{i\ell}}{\partial x^j} - \frac{\partial g_{ij}}{\partial x^\ell} \right)}$$
 
@@ -589,7 +644,7 @@ $$
 \Gamma^k_{ij}=\frac{1}{2}g^{k\ell}\left(X_i(g_{j\ell})+X_j(g_{i\ell})-X_\ell(g_{ij})\right)}
 $$
 
-Remark: This formula relies crucially on the fact that the frame $\{X_i\}$ is a **coordinate frame**, meaning:
+Remark: This formula relies crucially on the fact that the frame $$\{X_i\}$$ is a **coordinate frame**, meaning:
 
 $$
 [X_i, X_j] = 0.
@@ -650,7 +705,7 @@ In some sense, connections are more primitive than metrics, because
 
 > we can define curvature and geodesics from a connection alone.
 
-Gauge theory in physics uses connections without metrics since metrics are additional structure, whereas connections are about differentiation — a more basic concept. A mental picture I have is that 
+Gauge theory in physics uses connections without metrics since metrics are additional structure, whereas connections are about differentiation, a more basic concept. A mental picture I have is that 
 
 - Smooth structure $$\rightarrow$$ allows calculus
 - Connection $$\rightarrow$$ allows differentiation of vector fields
@@ -703,31 +758,77 @@ for all $$k$$. This is an ODE! Given initial vector $$V(0)$$, the Christoffel sy
 
 In summary we could think of Christoffel symbols as the “connection coefficients” describing how the local coordinate grid bends and twists. They encode infinitesimal change, from which we build parallel transport, geodesics, and later curvature. Consequently, yes indeed that Christoffel symbols are defined pointwise because connections describe infinitesimal variation, and infinitesimal variation is all we need to compare vectors at different points via integration.
 
+### 3) Straightest versus shortest: the retraction principle
+
+In §7 I promised to come back to geodesics. The definition there says a geodesic is a curve whose velocity is parallel, the *straightest* curve. Most of us first meet geodesics as *shortest* curves. How are the two related?
+
+For the Levi-Civita connection of a metric $$g$$, they agree locally. The precise statement is that every curve that minimizes length between its endpoints (parametrized at constant speed) solves the geodesic equation, and every geodesic minimizes length between any two of its points that are close enough together (do Carmo, *Riemannian Geometry*, Ch. 3). The proof of the first half is a first variation computation: perturb the curve, differentiate the length, and the Euler–Lagrange equation that comes out is exactly $$\frac{D\alpha'}{dt} = 0$$. The second half uses the Gauss lemma, which I go through in the [Jacobi field post]({% post_url 2026-04-04-Manifold(X+3)-jacobi %}). "Close enough" matters: on the unit sphere an arc of the equator longer than $$\pi$$ is still a geodesic, but going the other way around is shorter.
+
+There is also a very hands-on way to prove that a particular curve is shortest, which I first saw in Cannon, Floyd, Kenyon and Parry's survey *Hyperbolic Geometry* (1997, §9). I like it because it needs no ODEs at all.
+
+> **Retraction principle.** Let $$C \subset M$$ be the image of an embedded curve $$c$$, and suppose there is a map $$r: M \to C$$ with $$r = \mathrm{id}$$ on $$C$$ that does not increase lengths: $$L(r \circ \sigma) \le L(\sigma)$$ for every piecewise smooth curve $$\sigma$$. Then for any two points $$a, b \in C$$, the arc of $$c$$ between them is a shortest curve in $$M$$.
+
+*Proof.* Let $$\sigma$$ be any curve in $$M$$ from $$a$$ to $$b$$. Then $$r \circ \sigma$$ is a curve from $$a$$ to $$b$$ that stays inside $$C$$, and a curve inside a one-dimensional arc has to sweep over the whole sub-arc between its endpoints, so its length is at least the length of that sub-arc. Hence $$L(\sigma) \ge L(r \circ \sigma) \ge L(\text{arc from } a \text{ to } b)$$. $$\square$$
+
+The whole difficulty is moved into finding a good retraction. Two examples:
+
+- *The plane.* Orthogonal projection onto a line is a retraction, and it can only shrink the velocity of a curve, $$\lvert dr(v)\rvert \le \lvert v\rvert$$. So straight segments are shortest. This is the proof of "the shortest path between two points is a straight line" that I wish I had seen in school.
+- *The hyperbolic upper half plane*, $$g = \frac{dx^2 + dy^2}{y^2}$$, with $$C$$ the positive $$y$$-axis. Take $$r(x, y) = (0, y)$$. For a curve $$\sigma(t) = (x(t), y(t))$$,
+$$
+L(r\circ\sigma) = \int \frac{\lvert \dot y\rvert}{y}\,dt \ \le\ \int \frac{\sqrt{\dot x^2 + \dot y^2}}{y}\,dt = L(\sigma).
+$$
+So vertical lines are shortest curves, and the distance between $$(0, a)$$ and $$(0, b)$$ is $$\int_a^b \frac{dy}{y} = \ln(b/a)$$. As a cross-check with §7: the nonzero Christoffel symbols of this metric are $$\Gamma^y_{xx} = \frac{1}{y}$$ and $$\Gamma^x_{xy} = \Gamma^x_{yx} = \Gamma^y_{yy} = -\frac{1}{y}$$, and the curve $$x = 0,\ y = e^t$$ satisfies $$\ddot y - \dot y^2/y = e^t - e^t = 0$$. It is a unit-speed geodesic, as it must be. Since horizontal translations and dilations are isometries, and so is the inversion in a circle centered on the $$x$$-axis, every vertical line and every semicircle meeting the $$x$$-axis at right angles is a shortest curve too.
+
+It is instructive to see the principle *fail* on the sphere. The obvious retraction onto the equator, $$(\varphi, \theta) \mapsto (\pi/2, \theta)$$ in polar coordinates, sends a circle of latitude to the equator, which is longer. In the metric $$d\varphi^2 + \sin^2\varphi\, d\theta^2$$ it stretches $$\theta$$-motion by the factor $$1/\sin\varphi \ge 1$$. That is no accident: positive curvature makes geodesics bend toward each other, and projecting onto a geodesic then pushes curves apart. In nonpositive curvature the opposite happens. On a complete, simply connected manifold with sectional curvature $$\le 0$$, the nearest-point projection onto any geodesic does not increase distances (Bridson and Haefliger, *Metric Spaces of Non-positive Curvature*, Prop. II.2.4), so the retraction principle always applies there and geodesics are globally shortest. Curvature is the topic of [the next post]({% post_url 2026-03-15-Manifold(X+2)-curvature %}), but it is already showing its hand.
+
 ---
 
-TODO
-Now our earlier question becomes clearer:
+## 13] Back to the opening question
 
-If we define derivatives using an embedding, we are using extra structure.
+Now our earlier question from §4 becomes clearer. If we define derivatives using an embedding, we are using extra structure. Intrinsic geometry should depend only on data defined on the manifold itself. That is why the Levi-Civita connection is defined purely from the metric: the formula of §10 contains $$g_{ij}$$ and its first derivatives and nothing else, and §4 showed that projecting the ambient derivative gives the same answer whenever an embedding is available. No embedding is required.
 
-But intrinsic geometry should depend only on data defined on the manifold itself.
+While writing this post I kept a list of sanity-check questions. Here is where I ended up on each of them.
 
-That’s why the Levi-Civita connection is defined purely from the metric.
+**Why is curvature intrinsic? Is a metric required for it?** In the next post the curvature of a connection is defined as
 
-No embedding required.
+$$
+R(X, Y)Z = \nabla_Y \nabla_X Z - \nabla_X \nabla_Y Z + \nabla_{[X, Y]} Z,
+$$
 
+the failure of covariant derivatives to commute. (Sign conventions differ between textbooks. I use the one of do Carmo, which is the one in the curvature post.) Nothing in this formula needs a metric, so *any* connection has a curvature tensor. For the Levi-Civita connection, $$\nabla$$ is built from $$g$$ alone, and so is $$R$$. That is the modern reading of Gauss's Theorema Egregium: curvature is intrinsic because it is computed from the connection, and the Levi-Civita connection is computed from the metric. So the honest answer to "is a metric required?" is: a connection is required, and for the curvature that measures the shape of a Riemannian manifold we take the connection that the metric gives us.
 
-Theoretical (sanity check) questions to ponder:
-1] Why curvature is intrinsic? Does intrinsic meaning only in need of a metric? Is metric required for intrinsic geometry or curvature?
-2] Why do we say that we can define curvature and geodesics from a connection alone 
-3] Or how geodesics make sense without embedding
-4] How curvature arises from metric compatibility
+**Why can we define geodesics and curvature from a connection alone?** Look at what each definition uses. The geodesic equation of §7 uses only the $$\Gamma^k_{ij}$$, and the curvature formula above uses only $$\nabla$$ and the Lie bracket (which needs nothing at all). The Lie group example of §12.1 makes this concrete, and it surprised me when I first worked it out. On a Lie group $$G$$, declare $$\nabla_X Y = 0$$ for all left-invariant fields $$X, Y$$. Then for left-invariant $$X, Y, Z$$, the bracket $$[X, Y]$$ is again left-invariant ([Manifold (5)]({% post_url 2026-02-23-Manifold(5)-Lie %})), so
 
+$$
+R(X, Y)Z = 0 - 0 + \nabla_{[X, Y]}Z = 0, \qquad T(X, Y) = 0 - 0 - [X, Y] = -[X, Y].
+$$
 
+This connection is flat but has torsion whenever $$G$$ is not abelian. Its geodesics are the curves whose velocity is a left-invariant field, that is, $$t \mapsto g\exp(tX)$$. Now take $$G = SU(2)$$, which as a manifold is the round 3-sphere $$S^3$$. With the round metric and its Levi-Civita connection, $$S^3$$ has sectional curvature $$+1$$. With the left-invariant connection above, the same manifold is flat. Curvature belongs to the connection, not to the bare manifold.
 
+**How do geodesics make sense without an embedding?** Because the geodesic equation is an ODE written in a chart, with coefficients $$\Gamma^k_{ij}$$ that are defined in that chart. When we change charts, the $$\Gamma$$'s change by a specific rule (they are not a tensor, but they transform so that $$\nabla$$ is well defined), and the solutions in different charts are the same curve. The polar coordinate example of §7 is a small instance: different-looking equations, same straight lines. For the Levi-Civita connection, geodesics are also locally shortest (§12.3), and length is intrinsic, so we can even define them without equations.
 
+**How does curvature arise from metric compatibility?** This was the one I had backwards for a while. Metric compatibility doesn't *create* curvature. What it does is constrain its shape. Since parallel transport for a compatible connection preserves inner products (§8), transporting a vector around a closed loop returns it rotated, never stretched. Infinitesimally, this says $$R(X, Y)$$ is a skew-symmetric map of $$T_pM$$,
+
+$$
+\langle R(X, Y)Z, W\rangle = -\langle R(X, Y)W, Z\rangle,
+$$
+
+that is, an infinitesimal rotation. On a surface a rotation is determined by one angle, and that angle is the curvature. A concrete check on the unit sphere: carry a vector around the geodesic triangle with vertices at the north pole and two points on the equator $$90°$$ apart. The triangle has three right angles and area $$\pi/2$$ (one eighth of $$4\pi$$), and the vector comes back rotated by exactly $$\pi/2$$. The rotation angle equals the integral of the Gaussian curvature over the enclosed region, which is the Gauss–Bonnet story of [GeoMumble (4)]({% post_url 2026-02-08-GeoMumble(4)-geodesics %}).
 
 ---
 
-## x] Geodesics
-Another way to interpret geodesics is from the retraction principle (see section 9 of Hyperbolic Geometry from the 1997 Cannon's paper)
+## 14] Where this leaves us
+
+Let me close the loop on the whole post. A smooth manifold alone lets us differentiate functions and take Lie derivatives along flows ([Manifold (4)]({% post_url 2026-03-06-Manifold(4)-VectorFields %})), but it gives no way to differentiate a vector field in a single direction. A connection supplies that, and with it come covariant derivatives along curves, parallel transport and geodesics as "straightest" curves. There are infinitely many connections. A metric ([Manifold (X)]({% post_url 2026-02-24-Manifold(X)-metric %})) picks out one of them, the Levi-Civita connection, as the unique connection that preserves lengths and has no torsion. For that connection, straightest curves are also locally shortest, and everything is intrinsic.
+
+The next step is to measure how much parallel transport depends on the path. That is curvature, and it is the subject of [Manifold and Riemannian Geometry (X+2)]({% post_url 2026-03-15-Manifold(X+2)-curvature %}). After that, the [Jacobi field post]({% post_url 2026-04-04-Manifold(X+3)-jacobi %}) asks how a whole family of geodesics spreads apart, and curvature turns out to control exactly that.
+
+---
+
+## References
+
+- M. P. do Carmo, *Riemannian Geometry*. Ch. 2 (affine and Riemannian connections, parallel transport, the Levi-Civita connection), Ch. 3 (geodesics, minimizing properties), Ch. 6 (isometric immersions and the tangential projection).
+- J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed. Ch. 4 (connections), Ch. 5 (the Levi-Civita connection), Ch. 6 (geodesics and distance), Ch. 8 (Riemannian submanifolds).
+- M. P. do Carmo, *Differential Geometry of Curves and Surfaces*. §4-4 (covariant derivative and parallel transport on surfaces), §5-11 (Hilbert's theorem).
+- J. W. Cannon, W. J. Floyd, R. Kenyon and W. R. Parry, "Hyperbolic Geometry", in *Flavors of Geometry*, MSRI Publications 31 (1997).
+- M. R. Bridson and A. Haefliger, *Metric Spaces of Non-positive Curvature*. Ch. II.2 (projections onto convex subsets).
