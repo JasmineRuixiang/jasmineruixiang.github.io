@@ -37,6 +37,8 @@ The plan:
 5. Maps and vector fields that preserve the metric: isometries and Killing fields (§5).
 6. All of this applied to the space of symmetric positive definite matrices, where several metrics compete (§6).
 
+A question to start: Given a topological manifold, we could use charts/atlas to give coordinates to the local neighborhoods. You may then wonder, well, since we could calculate length/area/volume in the Eulcidean space, doesn't that naturally mean we already have a notion of measurement on the topological manifold itself? Why bother specifying another metric on the topological manifold? After reading this blog, I hope you could immediately notice the logical fallacies behind such claim!
+
 ---
 
 ## 1] Riemannian Metric
@@ -636,7 +638,20 @@ The affine-invariant metric makes SPD matrices behave like $$\mathbb{R}^n$$ (in 
 
 ---
 
-## 7] What comes next
+## 7] Back to our question
+What's the answer to the question we had at the beginning? Notice that the two live at different layers, and the metric is simply extra structure added on top of the chart, not something the chart is supposed to provide.
+
+First of all, the chart gives coordinates, not geometry. A chart $$\varphi: U \to \mathbb{R}^n$$ is a homeomorphism. Its entire job is to attach labels (coordinate tuples) to points of the manifold, and to guarantee that nearness is preserved (open sets to open sets). That's all a homeomorphism certifies. It says nothing about how far apart two labeled points "really" are on the manifold, because "how far" isn't a topological notion in the first place. Think about the previous claim I had that a topological manifold has no fixed shape, just like a blob of playdough.
+
+The chart lands in $\mathbb{R}^n$, and $\mathbb{R}^n$ happens to carry the Euclidean metric. It's tempting to think the chart therefore imports that Euclidean geometry onto $U$. It does not actually. The chart only uses $\mathbb{R}^n$'s topology (its open sets), not its metric! The Euclidean distance between two coordinate tuples is a fact about $\mathbb{R}^n$, and pulling it back to $U$ would be an arbitrary choice, because a different chart would give a different "distance" for the same two points. Nothing canonical, nothing intrinsic. So the chart genuinely leaves length/angle/area undefined. When we need the geometry, we define the Riemannian metric (for which the chart is necessary to even write down the metric in components). 
+
+This is exactly the layered hierarchy we have framed since the beginning of this series: topological manifold, smooth manifold, Riemannian manifold. The same chart can host many different metrics. Put the round metric $d\phi^2 + \cos^2\phi\,d\lambda^2$ on our coordinate patch and we get a sphere. Put a different $g_{ij}$ on the identical chart and we get an egg or a saddle. It's the geometry, not the chart that changed. The chart being geometry-free is precisely what lets one coordinate system describe infinitely many geometries.
+
+And it resolves the Mercator puzzle we constantly see. The flat map (the chart) and the true distances (the metric) are different data. Reading distances straight off the paper means wrongly assuming the chart's Euclidean distance is the metric. Carry the $g_{ij}$, the "bar scale", alongside the chart, and the true geometry is fully recovered. The chart alone can't give it to us and it isn't meant to from the beginning.
+
+---
+
+## 8] What comes next
 
 A Riemannian metric gives us lengths, angles, volumes, distances and gradients, and it tells us which maps and flows are symmetries. What it doesn't directly give us is a way to *differentiate* vector fields: to say when a velocity is constant along a curve, which curves are "straight", or how to carry a vector from one point to another. Manifold (4) §3 showed that the Lie derivative can't do this job. The tool that can is a connection, and the metric singles out one connection from all the possible ones, the Levi-Civita connection. That's the topic of the [connection post]({% post_url 2026-02-13-Manifold(X+1)-connection %}), where the shortest paths we kept meeting here (great circles, hyperbolic semicircles, the SPD geodesic $$A^{1/2}(A^{-1/2}BA^{-1/2})^tA^{1/2}$$) become solutions of an ODE.
 
