@@ -37,29 +37,12 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <div class="container" role="main">
       {% if page.toc and page.toc.sidebar %}
-        {% if page.toc.sidebar == 'right' %}
-          <div class="row">
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-              {% comment %} <nav id="toc-sidebar" data-toggle="toc" class="sticky-top"></nav> {% endcomment %}
-            </div>
-          </div>
-        {% else %}
-          <div class="row">
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-              {% comment %} <nav id="toc-sidebar" data-toggle="toc" class="sticky-top"></nav> {% endcomment %}
-            </div>
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-          </div>
-        {% endif %}
+        <div class="toc-layout{% if page.toc.sidebar == 'right' %} toc-right{% endif %}{% if page.toc.beginning %} toc-inline{% endif %}">
+          <nav id="toc-sidebar" aria-label="Contents"></nav>
+          <div class="toc-content">{{ content }}</div>
+        </div>
       {% else %}
         {{ content }}
       {% endif %}
@@ -89,6 +72,7 @@
     {% include scripts/wechatModal.liquid %}
     {% include scripts/imageLayouts.liquid %}
     {% include scripts/jekyll_tabs.liquid %}
+    <script defer src="{{ '/assets/js/atlas.js' | relative_url | bust_file_cache }}"></script>
 
     {% comment %} {% if page.toc and page.toc.sidebar %}
       {# Use local copy if you have it; otherwise use CDN below #}

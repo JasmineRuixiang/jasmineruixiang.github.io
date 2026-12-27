@@ -1,0 +1,17 @@
+# Blog series, in the order they appear on the map and in the blog index.
+# `name` must match the `series:` field of the posts. `key` picks the colour
+# (_sass/_atlas.scss) and the figure (assets/js/atlas.js).
+- name: Computational Neuroscience/BCI Research
+  key: bci
+- name: Topological Neuroscience
+  key: topo
+- name: Manifold and Riemannian Geometry
+  key: manifold
+- name: The Dance of Space
+  key: space
+- name: The Flow of Time
+  key: flow
+- name: Data Science Techniques
+  key: data
+- name: Miscellaneous
+  key: misc

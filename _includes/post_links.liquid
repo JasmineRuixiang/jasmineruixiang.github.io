@@ -1,0 +1,25 @@
+{% comment %} Cross-references of this post, computed by _plugins/atlas.rb {% endcomment %}
+{% if page.links_to.size > 0 or page.linked_from.size > 0 %}
+  <section class="post-links" aria-label="Cross-references">
+    {% if page.links_to.size > 0 %}
+      <div>
+        <h2 data-toc-skip>Links to</h2>
+        <ul>
+          {% for p in page.links_to %}
+            <li class="s-{{ p.key }}"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if page.linked_from.size > 0 %}
+      <div>
+        <h2 data-toc-skip>Linked from</h2>
+        <ul>
+          {% for p in page.linked_from %}
+            <li class="s-{{ p.key }}"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </section>
+{% endif %}

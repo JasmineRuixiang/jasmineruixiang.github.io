@@ -1,0 +1,17 @@
+{% comment %} List of posts with date, series colour and number. Usage: include post_rows.liquid posts=page.posts limit=8 {% endcomment %}
+<ol class="post-rows">
+  {% for post in include.posts limit: include.limit %}
+    {% if post.redirect == blank %}
+      {% assign row_url = post.url | relative_url %}
+    {% elsif post.redirect contains '://' %}
+      {% assign row_url = post.redirect %}
+    {% else %}
+      {% assign row_url = post.redirect | relative_url %}
+    {% endif %}
+    <li class="s-{{ post.series_key }}">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      <a href="{{ row_url }}">{{ post.short_title | default: post.title }}</a>
+      <span class="post-rows-series">{{ post.series }}{% if post.series_num %} ({{ post.series_num }}){% endif %}</span>
+    </li>
+  {% endfor %}
+</ol>

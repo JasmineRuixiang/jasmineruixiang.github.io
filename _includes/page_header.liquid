@@ -1,0 +1,15 @@
+{% comment %}
+  Page masthead: title on the left, colour slab with a computed figure on the right.
+  Parameters: title, description (optional), key (series colour), fig (figure name, defaults to key), num (optional numeral)
+{% endcomment %}
+<header class="masthead s-{{ include.key | default: 'manifold' }}">
+  <div class="masthead-text">
+    {% if include.kicker %}<p class="masthead-kicker">{{ include.kicker }}</p>{% endif %}
+    <h1 class="post-title">{{ include.title }}</h1>
+    {% if include.description and include.description != blank %}<p class="post-description">{{ include.description }}</p>{% endif %}
+  </div>
+  <div class="slab" aria-hidden="true">
+    {% if include.num %}<span class="slab-num">{{ include.num }}</span>{% endif %}
+    <svg class="fig" viewBox="0 0 400 400" data-fig="{{ include.fig | default: include.key | default: 'manifold' }}" data-seed="{{ page.url }}"></svg>
+  </div>
+</header>

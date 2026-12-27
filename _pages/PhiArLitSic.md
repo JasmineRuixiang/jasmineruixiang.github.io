@@ -4,6 +4,8 @@ permalink: /PhiarLitSic/
 title: PhiArLitSic
 nav: true
 nav_order: 2
+figure: harmony
+figure_color: topo
 description: This is the page for displaying my thoughts and works on philosophy, art, literature, and music.
 ---
 

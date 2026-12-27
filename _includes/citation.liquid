@@ -1,8 +1,7 @@
-<br>
-<hr>
-<br>
+<section class="cite-this">
+<h2 data-toc-skip>Cite this post</h2>
 
-If you found this useful, please cite this as:
+<p>If you found this useful, please cite this as:</p>
 
 {% capture citation_quote -%}
 > {{ site.last_name }}, {{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} ({{ page.date | date: "%b %Y" }}). {{ page.title }}. {% if site.title != 'blank' %}{{ site.title }}. {% endif %}{{ site.url }}.
@@ -24,3 +23,4 @@ If you found this useful, please cite this as:
 ```
 {%- endcapture %}
 {{ citation_code | markdownify }}
+</section>

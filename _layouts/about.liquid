@@ -1,76 +1,76 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+<div class="home">
+  <section class="hero">
+    <div id="atlas-map" class="atlas-map"></div>
+    <script type="application/json" id="atlas-data">{{ site.data.atlas.posts | jsonify }}</script>
 
-  <article>
+    <div class="hero-legend">
+      <ul>
+        {% for s in site.data.series %}
+          <li class="s-{{ s.key }}" data-key="{{ s.key }}"><a href="{{ '/blog/' | relative_url }}#{{ s.key }}">{{ s.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <p class="hero-readout" id="atlas-readout">
+      <strong>{{ site.data.atlas.posts.size }} posts, {{ site.data.atlas.link_count }} links between them.</strong>
+      <span>Each column is a post, in order of writing. Each line is a series.</span>
+    </p>
+
+    {% comment %} Letter widths grow across the name, the way the grid above it stretches. {% endcomment %}
+    {% assign first_letters = site.first_name | split: '' %}
+    {% assign last_letters = site.last_name | split: '' %}
+    <h1 class="hero-name" aria-label="{{ site.first_name }} {{ site.last_name }}">
+      <span aria-hidden="true">
+        {%- for l in first_letters -%}<i style="--i: {{ forloop.index0 }}">{{ l }}</i>{%- endfor -%}
+        <i class="hero-space"></i>
+        {%- for l in last_letters -%}<i style="--i: {{ first_letters.size | plus: forloop.index0 }}">{{ l }}</i>{%- endfor -%}
+      </span>
+    </h1>
+  </section>
+
+  <section class="home-about">
     {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+      <div class="home-profile">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
+          {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid" alt="Portrait of Ruixiang Li" cache_bust=true %}
         {% endif %}
         {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
+          <address>{{ page.profile.more_info }}</address>
         {% endif %}
       </div>
     {% endif %}
+    <div class="home-bio">
+      {% if page.subtitle %}<p class="desc">{{ page.subtitle }}</p>{% endif %}
+      {{ content }}
+      {% if page.social %}
+        <div class="social-links">{% include social.liquid %}</div>
+        {% if site.contact_note %}<p class="contact-note">{{ site.contact_note }}</p>{% endif %}
+      {% endif %}
+    </div>
+  </section>
 
-    <div class="clearfix">{{ content }}</div>
+  {% if site.latest_posts.enabled %}
+    <section class="home-band">
+      <h2><a href="{{ '/blog/' | relative_url }}">Latest posts</a></h2>
+      {% include post_rows.liquid posts=site.posts limit=site.latest_posts.limit %}
+    </section>
+  {% endif %}
 
-    <!-- Latest posts -->
-    {% if site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- News -->
-    {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
+  {% if page.news and site.announcements.enabled %}
+    <section class="home-band">
+      <h2><a href="{{ '/news/' | relative_url }}">News</a></h2>
       {% include news.liquid limit=true %}
-    {% endif %}
+    </section>
+  {% endif %}
 
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h2>
+  {% if page.selected_papers %}
+    <section class="home-band">
+      <h2><a href="{{ '/publications/' | relative_url }}">Selected publications</a></h2>
       {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-  </article>
+    </section>
+  {% endif %}
 </div>

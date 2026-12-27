@@ -3,19 +3,19 @@
  ******************************************************************************/
 
 :root {
-  --global-bg-color: #{$white-color};
-  --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$blue-color};
-  --global-hover-color: #{$blue-color};
+  --global-bg-color: #f3f6f6;
+  --global-code-bg-color: #e6ebeb;
+  --global-text-color: #11181b;
+  --global-text-color-light: #59656d;
+  --global-theme-color: #1d5fae;
+  --global-hover-color: #1d5fae;
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$grey-color-light};
   --global-footer-link-color: #{$white-color};
   --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(0, 0, 0, 0.1);
-  --global-card-bg-color: #{$white-color};
+  --global-divider-color: #cbd3d4;
+  --global-card-bg-color: #f3f6f6;
   --global-highlight-color: #{$red-color-dark};
 
   --global-tip-block: #42b983;
@@ -54,19 +54,19 @@
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #{$grey-color-dark};
-  --global-code-bg-color: #{$code-bg-color-dark};
-  --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$cyan-color};
-  --global-hover-color: #{$cyan-color};
-  --global-hover-text-color: #{$white-color};
+  --global-bg-color: #10181b;
+  --global-code-bg-color: #1b262a;
+  --global-text-color: #e4eaea;
+  --global-text-color-light: #9aa7ad;
+  --global-theme-color: #7fb4ee;
+  --global-hover-color: #7fb4ee;
+  --global-hover-text-color: #10181b;
   --global-footer-bg-color: #{$grey-color-light};
   --global-footer-text-color: #{$grey-color-dark};
   --global-footer-link-color: #{$black-color};
   --global-distill-app-color: #{$grey-color-light};
-  --global-divider-color: #424246;
-  --global-card-bg-color: #{$grey-900};
+  --global-divider-color: #344247;
+  --global-card-bg-color: #10181b;
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
