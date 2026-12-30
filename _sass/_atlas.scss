@@ -100,13 +100,6 @@ button:focus-visible {
     padding: 0;
     font-size: 1.125rem;
     font-weight: 800;
-
-    span:first-child {
-      font-stretch: 75%;
-    }
-    span:last-child {
-      font-stretch: 125%;
-    }
   }
 
   .navbar-nav {
@@ -508,7 +501,7 @@ mjx-container[display="true"] {
 
   li {
     display: grid;
-    grid-template-columns: 6.5rem minmax(0, 5fr) minmax(0, 3fr);
+    grid-template-columns: 6.5rem minmax(0, 5fr) minmax(0, 3fr) 9.5rem;
     column-gap: var(--gutter);
     align-items: baseline;
     padding: 0.8rem 0;
@@ -528,6 +521,12 @@ mjx-container[display="true"] {
     color: var(--s-ink);
     text-decoration: none;
   }
+}
+
+.post-rows-length {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--global-text-color-light);
 }
 
 .post-rows-series,
@@ -758,21 +757,17 @@ mjx-container[display="true"] {
 .hero-name {
   position: absolute;
   left: calc(var(--edge) - 0.04em);
-  bottom: 0;
+  bottom: 0.2em; // Room for the descender of the g.
   margin: 0;
-  // Page width, and never tall enough to reach the last channel of the map.
-  font-size: min(19.3vw, 278px, calc(var(--hero-h) * 0.33));
+  // The name is 6em wide: fit the page column, and stay below the last channel of the map.
+  font-size: min(15.6vw, 226px, calc(var(--hero-h) * 0.26));
   font-weight: 900;
+  font-stretch: 116%;
   line-height: 0.76;
   letter-spacing: -0.045em;
   white-space: nowrap;
   pointer-events: none;
 
-  i {
-    font-style: normal;
-    // Written with a minus: the production minifier drops the spaces around "+".
-    font-stretch: calc(62% - var(--i) * -7%);
-  }
   .hero-space {
     display: inline-block;
     width: 0.12em;
@@ -809,15 +804,6 @@ mjx-container[display="true"] {
 
   > p {
     max-width: 42rem;
-  }
-  > p:first-child {
-    max-width: none;
-    margin-bottom: 2rem;
-    font-family: var(--sans);
-    font-size: clamp(1.375rem, 2.25vw, 2rem);
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
   }
 }
 
@@ -862,6 +848,16 @@ mjx-container[display="true"] {
   }
   > :last-child {
     grid-column: 4 / 13;
+  }
+}
+
+.home-demo {
+  > p {
+    max-width: 42rem;
+    margin: 0;
+  }
+  .lie {
+    margin: 1.5rem 0;
   }
 }
 
@@ -1244,8 +1240,9 @@ h3.category,
   .hero-name {
     position: static;
     order: 0;
-    padding: 1.75rem var(--gutter) 0.75rem;
-    font-size: 17.6vw;
+    padding: 1.75rem var(--gutter) 0.26em;
+    font-size: 17vw;
+    font-stretch: 100%;
     border-bottom: var(--rule);
   }
   .hero-readout {

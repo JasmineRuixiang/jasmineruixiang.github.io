@@ -83,11 +83,6 @@ pagination:
         {% assign postlist = site.posts %}
       {% endif %}
       {% for post in postlist %}
-        {% if post.external_source == blank %}
-          {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-        {% else %}
-          {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-        {% endif %}
         {% if post.redirect == blank %}
           {% assign post_url = post.url | relative_url %}
         {% elsif post.redirect contains '://' %}
@@ -97,7 +92,8 @@ pagination:
         {% endif %}
         <li class="s-{{ post.series_key }}">
           <p class="post-meta">
-            {{ post.date | date: '%Y.%m.%d' }}<br>{{ read_time }} min
+            {{ post.date | date: '%Y.%m.%d' }}
+            {% if post.words %}<br>{{ post.words }} words<br>about {{ post.read_min }} min{% endif %}
             {% if post.external_source %}<br>{{ post.external_source }}{% endif %}
           </p>
           <div>

@@ -12,6 +12,7 @@
       <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
       <a href="{{ row_url }}">{{ post.short_title | default: post.title }}</a>
       <span class="post-rows-series">{{ post.series }}{% if post.series_num %} ({{ post.series_num }}){% endif %}</span>
+      {% if post.words %}<span class="post-rows-length">{{ post.words }} words, {{ post.read_min }} min</span>{% endif %}
     </li>
   {% endfor %}
 </ol>

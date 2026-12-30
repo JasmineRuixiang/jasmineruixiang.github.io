@@ -1,0 +1,67 @@
+{% comment %} Interactive Lie derivative (assets/js/lie.js, _sass/_lie.scss). Usage: include lie_derivative.liquid [compact=true]. The compact version keeps only the picture, Play and the examples. No blank lines below, so that it also works inside Markdown. {% endcomment %}
+<div class="lie" data-lie>
+  {%- unless include.compact %}
+  <fieldset class="lie-surfaces lie-views">
+    <legend>View</legend>
+    <label><input type="radio" name="lie-view" value="carry" data-lie-view checked autocomplete="off">Carry an arrow back</label>
+    <label><input type="radio" name="lie-view" value="loop" data-lie-view autocomplete="off">Try to close a loop</label>
+  </fieldset>
+  {%- endunless %}
+  <canvas class="lie-canvas" data-lie-part="canvas" tabindex="0" role="img" aria-label="A surface with a current X and a field of arrows Y. Arrow keys move the point p. Shift with arrow keys turns the surface.">This demo needs a browser with canvas support.</canvas>
+  <ul class="lie-key">
+    <li class="s-space"><span data-lie-part="key-x">X, the current</span></li>
+    <li class="s-flow"><span data-lie-part="key-y">Y, the field we differentiate</span></li>
+    <li class="s-data"><span data-lie-part="key-carried">Y at q, carried back</span></li>
+    <li class="s-bci"><span data-lie-part="key-l">Lie derivative of Y along X</span></li>
+  </ul>
+  {%- if include.compact %}
+  <div class="lie-compact">
+    <button type="button" class="lie-play" data-lie-part="play">Play</button>
+    <label class="lie-select">Example <select data-lie-part="example" autocomplete="off"></select></label>
+  </div>
+  <p class="lie-caption" data-lie-part="caption"></p>
+  <p class="lie-message" data-lie-part="message" role="status"></p>
+  {%- else %}
+  <div class="lie-steps">
+    <button type="button" class="lie-play" data-lie-part="play">Play</button>
+    <button type="button" data-lie-stage="1">1. Follow X</button>
+    <button type="button" data-lie-stage="2">2. Read Y</button>
+    <button type="button" data-lie-stage="3">3. Carry back</button>
+    <button type="button" data-lie-stage="4">4. Compare</button>
+  </div>
+  <p class="lie-caption" data-lie-part="caption"></p>
+  <div class="lie-panels">
+    <div>
+      <fieldset class="lie-surfaces">
+        <legend>Surface</legend>
+        <label><input type="radio" name="lie-surface" value="hills" data-lie-surface checked autocomplete="off">Hills</label>
+        <label><input type="radio" name="lie-surface" value="saddle" data-lie-surface autocomplete="off">Monkey saddle</label>
+        <label><input type="radio" name="lie-surface" value="torus" data-lie-surface autocomplete="off">Torus</label>
+      </fieldset>
+      <label class="lie-select">Example <select data-lie-part="example" autocomplete="off"></select></label>
+      <p class="lie-note" data-lie-part="note"></p>
+      <label class="lie-slider"><span>Time <i>t</i></span><input type="range" min="0.05" max="1.5" step="0.01" data-lie-part="t"><output data-lie-part="t-value"></output></label>
+    </div>
+    <div>
+      <div class="lie-field s-space">
+        <p><b>X</b> = <input type="text" data-lie-part="xu" data-lie-field="x" aria-label="u component of X" spellcheck="false" autocapitalize="off" autocomplete="off"> ∂/∂u + <input type="text" data-lie-part="xv" data-lie-field="x" aria-label="v component of X" spellcheck="false" autocapitalize="off" autocomplete="off"> ∂/∂v</p>
+        <p class="lie-error" data-lie-part="x-error" role="status"></p>
+        <label class="lie-slider"><span><i>a</i></span><input type="range" min="-1.5" max="1.5" step="0.05" data-lie-part="a"><output data-lie-part="a-value"></output></label>
+      </div>
+      <div class="lie-field s-flow">
+        <p><b>Y</b> = <input type="text" data-lie-part="yu" data-lie-field="y" aria-label="u component of Y" spellcheck="false" autocapitalize="off" autocomplete="off"> ∂/∂u + <input type="text" data-lie-part="yv" data-lie-field="y" aria-label="v component of Y" spellcheck="false" autocapitalize="off" autocomplete="off"> ∂/∂v</p>
+        <p class="lie-error" data-lie-part="y-error" role="status"></p>
+        <label class="lie-slider"><span><i>b</i></span><input type="range" min="-1.5" max="1.5" step="0.05" data-lie-part="b"><output data-lie-part="b-value"></output></label>
+      </div>
+    </div>
+    <dl class="lie-numbers">
+      <div class="s-flow"><dt data-lie-part="yp-label">Y at p</dt><dd data-lie-part="yp"></dd></div>
+      <div class="s-data"><dt data-lie-part="back-label">Y at q, carried back</dt><dd data-lie-part="back"></dd></div>
+      <div><dt data-lie-part="quotient-label">Difference divided by t</dt><dd data-lie-part="quotient"></dd></div>
+      <div class="s-bci"><dt>Lie derivative at p</dt><dd data-lie-part="exact"></dd></div>
+    </dl>
+  </div>
+  <p class="lie-message" data-lie-part="message" role="status"></p>
+  {%- endif %}
+</div>
+<script defer src="{{ '/assets/js/lie.js' | relative_url | bust_file_cache }}"></script>

@@ -1,12 +1,17 @@
 # Builds the cross-reference map of the blog from the `post_url` links inside posts.
 #
 # Every post gets: series_key, series_num, short_title, atlas_i (its column in the
-# matrix), links_to and linked_from. The ordered list is site.data.atlas.posts.
+# matrix), words, read_min, links_to and linked_from. The ordered list is site.data.atlas.posts.
 # Series names, order and colour keys live in _data/series.yml.
 module Atlas
   LINK = /\{%-?\s*post_url\s+(\S+?)\s*-?%\}/
   # "Manifold and Riemannian Geometry (X+1): Connections" -> num "X+1", title "Connections"
   NUMBERED = /\A.*?[(\[](\d+|X(?:\+\d+)?)[)\]]\s*:\s*(.+)\z/m
+
+  # What a reader skips or takes in at a glance. Each formula counts as one word.
+  MATH = /\$\$.*?\$\$|(?<!\\)\$[^$\n]+\$/m
+  MARKUP = /\{%.*?%\}|\{\{.*?\}\}|<!--.*?-->|<[^>\n]+>|\]\([^)\s]*\)/m
+  WORDS_PER_MINUTE = 180
 
   class Generator < Jekyll::Generator
     safe true
@@ -43,6 +48,9 @@ module Atlas
       num, short = post.data["title"].to_s.match(NUMBERED)&.captures
       post.data["series_key"] = known ? known["key"] : "misc"
       post.data["series_num"] = num
+      count = post.content.gsub(MATH, " x ").gsub(MARKUP, " ").scan(/[[:alnum:]][[:alnum:]'’\-]*/).size
+      post.data["words"] = count.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
+      post.data["read_min"] = (count / WORDS_PER_MINUTE.to_f).ceil
       post.data["short_title"] = short ? short.strip.sub(/\A[[:lower:]]/, &:upcase) : post.data["title"].to_s.strip
     end
 
