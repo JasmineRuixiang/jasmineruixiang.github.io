@@ -511,9 +511,10 @@
       ctx.stroke();
     };
 
-    const drawP = (s) => {
+    const drawP = (s, away) => {
+      const d = away || [0, 1]; // Direction of the label.
       dot(s, 8, colors.bg, colors.text);
-      label("p", s, colors.text, 0, 21);
+      label("p", s, colors.text, d[0] * 20, d[1] * 20);
     };
     const drawLoop = () => {
       const lift = (p) => add(at(p), normal(p), 0.025);
@@ -533,8 +534,10 @@
         ctx.setLineDash([]);
         // An arrow head in the middle of the leg shows which way we travel.
         const m = Math.floor(pts.length / 2);
-        const from = pts[Math.max(0, m - 6)];
-        if (part === 1 && Math.hypot(pts[m][0] - from[0], pts[m][1] - from[1]) > 2) arrow(ctx, from, pts[m], color, 4);
+        const dx = pts[m][0] - pts[m - 1][0];
+        const dy = pts[m][1] - pts[m - 1][1];
+        const l = Math.hypot(dx, dy);
+        if (part === 1 && l * pts.length > 24) arrow(ctx, add(pts[m], [dx, dy], -13 / l), pts[m], color, 4);
       });
       result.legs.slice(0, 3).forEach((leg, i) => {
         if (state.stage >= i + 1) dot(project(lift(leg.path[leg.path.length - 1])), 4, colors.text, colors.bg);
@@ -550,9 +553,12 @@
       }
       if (state.stage > 0) {
         dot(end, 6, state.stage === 4 && result.gap ? colors.L : colors.text, colors.bg);
-        if (state.stage === 4 && Math.hypot(end[0] - start[0], end[1] - start[1]) > 26) label("end", end, colors.text, 0, -17);
+        const l = Math.hypot(end[0] - start[0], end[1] - start[1]);
+        if (state.stage === 4 && l > 26) label("end", end, colors.text, ((end[0] - start[0]) / l) * 17, ((end[1] - start[1]) / l) * 17);
       }
-      drawP(start);
+      // The label of p goes opposite the end of the loop, clear of the gap.
+      const l = Math.hypot(end[0] - start[0], end[1] - start[1]);
+      drawP(start, l > 1 ? [(start[0] - end[0]) / l, (start[1] - end[1]) / l] : null);
     };
 
     const drawStory = () => {
@@ -633,6 +639,7 @@
     const pair = (w) => "(" + w.map((x) => (Math.abs(x) < 0.0005 ? 0 : x).toFixed(3).replace("-", "\u2212")).join(", ") + ")";
     const VIEWS = {
       carry: {
+        t: 0.9,
         keyY: "Y, the field we differentiate",
         keyL: "Lie derivative of Y along X",
         steps: ["1. Follow X", "2. Read Y", "3. Carry back", "4. Compare"],
@@ -646,6 +653,7 @@
         numbers: ["Y at p", "Y at q, carried back", "Difference divided by t"],
       },
       loop: {
+        t: 0.7, // Four legs need more room than one.
         keyY: "Y, now a second current",
         keyL: "The gap",
         steps: ["1. Along X", "2. Along Y", "3. Back along X", "4. Back along Y"],
@@ -842,9 +850,11 @@
     };
     root.querySelectorAll("[data-lie-view]").forEach((input) =>
       input.addEventListener("change", () => {
+        VIEWS[state.view].t = state.t; // Each view keeps its own t.
         state.view = input.value;
         showView();
-        compute();
+        $("t").value = VIEWS[state.view].t;
+        $("t").dispatchEvent(new Event("input")); // Also recomputes.
         goTo(0, 4);
       })
     );
